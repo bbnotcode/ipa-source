@@ -200,20 +200,20 @@
       "name": "Bilimusic",
       "bundleIdentifier": "com.example.bilimusic",
       "developerName": "AprDeci",
-      "subtitle": "2026-12-10 · AprDeci",
-      "iconURL": "https://raw.githubusercontent.com/AprDeci/bili-music/v1.14.2/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
-      "localizedDescription": "**bili-music v1.14.2**\r\n\r\n## 修复\r\n- windows搜索框焦点丢失,暂时通过一直显示清除按钮规避(https://github.com/flutter/flutter/issues/197193)\r\n- 分章节歌曲歌词跳转可能导致跳到下一曲\r\n\r\n## 调整\r\n\r\n- 安卓去除nativeapi.so,减小体积\r\n\r\n**Full Changelog**: https://github.com/AprDeci/bili-music/compare/v1.14.1...v1.14.2",
+      "subtitle": "2026-12-13 · AprDeci",
+      "iconURL": "https://raw.githubusercontent.com/AprDeci/bili-music/v1.14.3/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+      "localizedDescription": "**bili-music v1.14.3**\r\n\r\n## 修复\r\n\r\n- ios端前台无法连续播放",
       "versions": [
         {
-          "version": "1.14.2",
-          "buildNumber": "1.14.2",
-          "size": 17405095,
-          "sha256": "bc33bdb9bfd1f239b75ed7a8e924623293128e83cc020e70b49471a49b3e9754",
+          "version": "1.14.3",
+          "buildNumber": "1.14.3",
+          "size": 17405335,
+          "sha256": "b564af3ff1aed7336b41e4ac128f6c2cdba73507cc323ff8c77965563a315127",
           "minOSVersion": "15.0",
-          "date": "2026-12-10T02:30:56Z",
-          "downloadURL": "https://github.com/AprDeci/bili-music/releases/download/v1.14.2/bili-music-v1.14.2.ipa",
-          "localizedDescription": "**bili-music v1.14.2**\r\n\r\n## 修复\r\n- windows搜索框焦点丢失,暂时通过一直显示清除按钮规避(https://github.com/flutter/flutter/issues/197193)\r\n- 分章节歌曲歌词跳转可能导致跳到下一曲\r\n\r\n## 调整\r\n\r\n- 安卓去除nativeapi.so,减小体积\r\n\r\n**Full Changelog**: https://github.com/AprDeci/bili-music/compare/v1.14.1...v1.14.2",
-          "buildVersion": "1.14.2"
+          "date": "2026-12-13T04:59:29Z",
+          "downloadURL": "https://github.com/AprDeci/bili-music/releases/download/v1.14.3/bili-music-v1.14.3.ipa",
+          "localizedDescription": "**bili-music v1.14.3**\r\n\r\n## 修复\r\n\r\n- ios端前台无法连续播放",
+          "buildVersion": "1.14.3"
         }
       ]
     },
