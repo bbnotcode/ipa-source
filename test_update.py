@@ -1,0 +1,66 @@
+import contextlib
+import io
+import plistlib
+import unittest
+import zipfile
+from unittest.mock import patch
+
+import update as u
+
+
+def ipa(bundle="org.sample.app"):
+    data = io.BytesIO()
+    with zipfile.ZipFile(data, "w") as z:
+        z.writestr("Payload/Sample.app/Info.plist", plistlib.dumps({
+            "CFBundleIdentifier": bundle, "CFBundleShortVersionString": "1.1",
+            "CFBundleVersion": "42"}, fmt=plistlib.FMT_BINARY))
+    return data.getvalue()
+
+
+class FeedTests(unittest.TestCase):
+    cfg = dict(name="Demo", bundle="org.sample.app", repo="demo/demo")
+    url = "https://github.com/demo/demo/releases/download/v1.1/demo.ipa"
+    asset = dict(state="uploaded", name="demo.ipa", browser_download_url=url, size=len(ipa()))
+    stable = dict(tag_name="v1.1", published_at="2026-01-01T12:34:56Z", draft=False,
+                  prerelease=False, body="Notes", assets=[asset])
+
+    def test_release_selection(self):
+        self.assertEqual(u.github_release(self.cfg, self.stable)["url"], self.url)
+        for change in (dict(prerelease=True), dict(draft=True), dict(assets=[]),
+                       dict(assets=[self.asset] * 2),
+                       dict(assets=[dict(self.asset, browser_download_url="https://other/a.ipa")])):
+            with self.assertRaises(ValueError):
+                u.github_release(self.cfg, dict(self.stable, **change))
+
+    def test_integrity(self):
+        for data, release in [(ipa("wrong"), {}), (ipa(), {"digest": "sha256:bad"}),
+                              (ipa(), {"size": 20}), (ipa(), {"version": "2.0"})]:
+            with self.assertRaises(ValueError):
+                u.inspect_ipa(data, self.cfg, release)
+
+    def test_update_and_cache(self):
+        with patch.object(u, "latest", return_value=self.stable), patch.object(
+                u, "fetch", return_value=ipa()) as fetch:
+            old = dict(versions=[dict(date="2025-12-01", downloadURL="old", version="1.0")])
+            app = u.update(self.cfg, old)
+            self.assertEqual(app["versions"][0]["version"], "1.1")
+            self.assertEqual(app["versions"][0]["buildNumber"], "42")
+            self.assertEqual(u.update(self.cfg, app), app)
+            fetch.assert_called_once()
+            with self.assertRaises(ValueError):
+                u.update(self.cfg, dict(versions=[dict(date="2027-01-01")]))
+
+    def test_avplay(self):
+        page = ('当前版本: 1.1<br>更新时间: 2026-12-01 '
+                '<a href="https://dl.javrocket.top/v1.1/AvPlay-1.1.ipa">iOS</a>')
+        self.assertEqual(u.av_release(page)["version"], "1.1")
+        with self.assertRaises(ValueError):
+            u.av_release(page.replace("dl.javrocket.top", "other.example"))
+
+    def test_failure_isolation(self):
+        old = dict(bundleIdentifier=self.cfg["bundle"])
+        other = dict(name="Second", bundle="second")
+        new = dict(bundleIdentifier="second", versions=[dict(version="2", buildNumber="3")])
+        with patch.object(u, "update", side_effect=[ValueError("wrong IPA"), new]), \
+                contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(u.build([self.cfg, other], [old]), ([old, new], ["Demo"]))

@@ -1,0 +1,49 @@
+name: Refresh IPA source
+on:
+  schedule:
+    - cron: '23 3,9,15,21 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'apps.config.json'
+      - 'update.py'
+      - 'test_update.py'
+      - '.github/workflows/refresh.yml'
+
+permissions:
+  contents: write
+concurrency:
+  group: refresh-source
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Run offline tests
+        run: python3 -m unittest -v
+      - name: Check upstream releases
+        id: refresh
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 update.py
+      - name: Publish verified entries
+        run: |
+          if test -f apps.json; then
+            git add -- apps.json
+            if ! git diff --cached --quiet; then
+              git config user.name 'github-actions[bot]'
+              git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+              git commit -m 'Refresh verified IPA versions' -- apps.json
+              git push origin HEAD:main
+            fi
+          fi
+      - name: Report upstream failures
+        if: steps.refresh.outcome == 'failure'
+        run: |
+          echo "::error::At least one update failed. See the upstream check above."
+          exit 1

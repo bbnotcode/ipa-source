@@ -1,0 +1,4 @@
+__pycache__/
+*.ipa
+apps.tmp
+.DS_Store
