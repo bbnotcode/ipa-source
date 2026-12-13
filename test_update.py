@@ -64,3 +64,14 @@ class FeedTests(unittest.TestCase):
         with patch.object(u, "update", side_effect=[ValueError("wrong IPA"), new]), \
                 contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(u.build([self.cfg, other], [old]), ([old, new], ["Demo"]))
+
+    def test_legacy_release_line(self):
+        releases = [dict(self.stable, tag_name="v5.2.1+261211"),
+                    dict(self.stable, tag_name="v1.2.0", prerelease=True),
+                    dict(self.stable, tag_name="v1.1.1", assets=[]),
+                    dict(self.stable, tag_name="v1.1.0+10"),
+                    dict(self.stable, tag_name="v1.0.2+6")]
+        with patch.object(u.subprocess, "check_output", return_value=u.json.dumps(releases)):
+            self.assertEqual(u.latest("demo/demo", "v1.")["tag_name"], "v1.1.0+10")
+            with self.assertRaises(ValueError):
+                u.latest("demo/demo", "v2.")

@@ -27,5 +27,75 @@
     "repo": "infinityf4p/TiebaPure-iOS",
     "bundle": "dev.infinityf4p.tiebapure",
     "icons": ["TiebaPure/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png"]
+  },
+  {
+    "name": "抖多",
+    "repo": "81199000/DouDuo",
+    "bundle": "me.rrmm.douduo",
+    "icons": [
+      "DouDuo/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
+      "docs/brand/app-icon.png"
+    ]
+  },
+  {
+    "name": "ReelFlow（原包名）",
+    "repo": "Ryderwe/ReelFlow-Flutter-Releases",
+    "bundle": "app.reelflow.flutter.reelflow",
+    "tagPrefix": "v1.",
+    "hint": "1.x · 原包名"
+  },
+  {
+    "name": "ReelFlow（新包名）",
+    "repo": "Ryderwe/ReelFlow-Flutter-Releases",
+    "bundle": "com.reelflow.app",
+    "hint": "独立安装 · 与 1.x 包名不同"
+  },
+  {
+    "name": "知乎--",
+    "repo": "huamurui/zhihu-minus-minus",
+    "bundle": "com.huamurui.ZhihuMinusMinus",
+    "icons": [
+      "src/assets/images/app-icons/default.png"
+    ]
+  },
+  {
+    "name": "Opaline",
+    "repo": "verback2308/Opaline",
+    "bundle": "com.verback.YTLite",
+    "icons": [
+      "source/icon.png",
+      "Opaline/Assets.xcassets/AppIconOpaline.appiconset/Icon-1024.png"
+    ]
+  },
+  {
+    "name": "Bilimusic",
+    "repo": "AprDeci/bili-music",
+    "bundle": "com.example.bilimusic",
+    "icons": [
+      "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+      "assets/icons/icon2.png"
+    ]
+  },
+  {
+    "name": "虎扑 X（HupuX）",
+    "repo": "bidabrain/hupuX",
+    "bundle": "com.hupux.HupuX",
+    "icons": [
+      "icon.png",
+      "ios/HupuX/HupuX/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
+    ]
+  },
+  {
+    "name": "JavDB",
+    "repo": "bdvajstudio/javdb",
+    "bundle": "com.javdb6.com"
+  },
+  {
+    "name": "One",
+    "repo": "ios151/One-releases",
+    "bundle": "com.ios151.one",
+    "icons": [
+      "icon.png"
+    ]
   }
 ]

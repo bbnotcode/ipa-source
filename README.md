@@ -15,6 +15,17 @@ https://raw.githubusercontent.com/bbnotcode/ipa-source/main/apps.json
 | AvPlay | [AvPlay 下载页](https://javrocket.top/) |
 | INSAV | [ios151/Insav-releases](https://github.com/ios151/Insav-releases/releases/latest) |
 | TiebaPure | [infinityf4p/TiebaPure-iOS](https://github.com/infinityf4p/TiebaPure-iOS/releases/latest) |
+| 抖多 | [81199000/DouDuo](https://github.com/81199000/DouDuo/releases/latest) |
+| ReelFlow（原包名） | [Ryderwe/ReelFlow-Flutter-Releases](https://github.com/Ryderwe/ReelFlow-Flutter-Releases/releases) |
+| ReelFlow（新包名） | [Ryderwe/ReelFlow-Flutter-Releases](https://github.com/Ryderwe/ReelFlow-Flutter-Releases/releases/latest) |
+| 知乎-- | [huamurui/zhihu-minus-minus](https://github.com/huamurui/zhihu-minus-minus/releases/latest) |
+| Opaline | [verback2308/Opaline](https://github.com/verback2308/Opaline/releases/latest) |
+| Bilimusic | [AprDeci/bili-music](https://github.com/AprDeci/bili-music/releases/latest) |
+| 虎扑 X（HupuX） | [bidabrain/hupuX](https://github.com/bidabrain/hupuX/releases/latest) |
+| JavDB | [bdvajstudio/javdb](https://github.com/bdvajstudio/javdb/releases/latest) |
+| One | [ios151/One-releases](https://github.com/ios151/One-releases/releases/latest) |
+
+ReelFlow 的 Flutter 发布仓库曾经更换包名。1.x 条目跟踪 `app.reelflow.flutter.reelflow`，新版条目跟踪 `com.reelflow.app`。请先在 LiveContainer 的「App」页核对包名。换包名时按独立应用处理，迁移数据前保留原应用和容器。
 
 ## 更新方式
 

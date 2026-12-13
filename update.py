@@ -31,15 +31,33 @@ def fetch(url, limit=4 * 1024 * 1024):
     ])
 
 
-def latest(repo):
+def latest(repo, prefix=None):
     for attempt in range(3):
         try:
+            if prefix:
+                return latest_matching(repo, prefix)
             return json.loads(subprocess.check_output(
                 ["gh", "api", f"repos/{repo}/releases/latest"]))
         except subprocess.CalledProcessError:
             if attempt == 2:
                 raise
             time.sleep(2 ** attempt)
+
+
+def latest_matching(repo, prefix):
+    """Find the newest stable iOS release on a parallel version line."""
+    page = 1
+    while True:
+        path = f"repos/{repo}/releases?per_page=100&page={page}"
+        releases = json.loads(subprocess.check_output(["gh", "api", path]))
+        for item in releases:
+            if (item["tag_name"].startswith(prefix) and not item["draft"]
+                    and not item["prerelease"] and any(
+                        a["state"] == "uploaded" and a["name"].lower().endswith(".ipa")
+                        for a in item["assets"])):
+                return item
+        require(len(releases) == 100, f"release line {prefix} not found")
+        page += 1
 
 
 def github_release(cfg, data):
@@ -109,7 +127,7 @@ def update(cfg, old):
         release = av_release(fetch(AV).decode())
         author = "javrocket.top"
     else:
-        release = github_release(cfg, latest(cfg["repo"]))
+        release = github_release(cfg, latest(cfg["repo"], cfg.get("tagPrefix")))
         author = cfg["repo"].split("/")[0]
     last = old["versions"][0] if old else {}
     stamp = release["date"]
@@ -126,7 +144,7 @@ def update(cfg, old):
     version.update(date=stamp, downloadURL=release["url"], localizedDescription=release["notes"])
     name = cfg["name"]
     return dict(name=name, bundleIdentifier=cfg["bundle"], developerName=author,
-                subtitle=f"{stamp[:10]} · {author}", iconURL=image,
+                subtitle=cfg.get("hint") or f"{stamp[:10]} · {author}", iconURL=image,
                 localizedDescription=release["notes"], versions=[version])
 
 
