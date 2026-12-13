@@ -164,6 +164,9 @@ def build(config, previous):
             if not before:
                 continue
             app = before
+        # LCAppUpdater expects buildVersion, including on cached and fallback entries.
+        for version in app["versions"]:
+            version["buildVersion"] = version["buildNumber"]
         apps.append(app)
     return apps, failures
 

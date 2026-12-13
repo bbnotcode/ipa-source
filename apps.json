@@ -23,7 +23,8 @@
           "minOSVersion": "15.0",
           "date": "2026-12-05T19:42:57Z",
           "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.6/HentaiPark-0.15.6-87-ios-arm64-unsigned.ipa",
-          "localizedDescription": "## 中文\r\n\r\n### 新功能\r\n- Android 可以从 Pornhub 作者页按原站顺序播放全部视频，也可以从书架继续上次的队列和进度。无痕播放时，队列位置仅保留在当前会话中。\r\n\r\n### 修复\r\n- 修复查看开源许可证后界面意外变成英文的问题。跟随系统语言时，世界书术语也会随语言切换。\r\n- 修复应用检查更新时提示“软件版本信息无效”的问题。\r\n- 修复 Windows 上部分 AI 短剧无法获取播放地址，以及站点请求失败时看不到原始错误提示的问题。\r\n- 修复 Windows 打开站点后关闭窗口可能卡在“应用正在关闭”的问题。\r\n- Windows 快捷方式、任务栏、标题栏和安装程序现在显示应用图标。\r\n\r\n### 插件更新\r\n- Pornhub 0.0.14 支持逐页浏览作者的完整视频列表。\r\n\r\n### 注意事项\r\n- 如果旧版应用提示“软件版本信息无效”，请从本次 GitHub 发布页下载适合设备的安装包并覆盖安装。\r\n\r\n## English\r\n\r\n### New\r\n- On Android, play all videos from a Pornhub creator in their original order, or resume the queue and playback position from your library. In incognito mode, your queue position is kept only for the current session.\r\n\r\n### Fixes\r\n- Opening the license page no longer switches the interface to English. Worldbook terms now update when the app follows a system language change.\r\n- Fixed an error that reported invalid version information when checking for app updates.\r\n- Fixed playback links failing to load for some AI dramas on Windows and restored the original error message when a site request fails.\r\n- Fixed a Windows shutdown hang that could occur after opening a site.\r\n- Windows shortcuts, the taskbar, the title bar and the installer now show the app icon.\r\n\r\n### Plugin updates\r\n- Pornhub 0.0.14 supports browsing a creator’s full video list page by page.\r\n\r\n### Notes\r\n- If an older version reports invalid version information, download the package for your device from this GitHub release and install it over your existing copy."
+          "localizedDescription": "## 中文\r\n\r\n### 新功能\r\n- Android 可以从 Pornhub 作者页按原站顺序播放全部视频，也可以从书架继续上次的队列和进度。无痕播放时，队列位置仅保留在当前会话中。\r\n\r\n### 修复\r\n- 修复查看开源许可证后界面意外变成英文的问题。跟随系统语言时，世界书术语也会随语言切换。\r\n- 修复应用检查更新时提示“软件版本信息无效”的问题。\r\n- 修复 Windows 上部分 AI 短剧无法获取播放地址，以及站点请求失败时看不到原始错误提示的问题。\r\n- 修复 Windows 打开站点后关闭窗口可能卡在“应用正在关闭”的问题。\r\n- Windows 快捷方式、任务栏、标题栏和安装程序现在显示应用图标。\r\n\r\n### 插件更新\r\n- Pornhub 0.0.14 支持逐页浏览作者的完整视频列表。\r\n\r\n### 注意事项\r\n- 如果旧版应用提示“软件版本信息无效”，请从本次 GitHub 发布页下载适合设备的安装包并覆盖安装。\r\n\r\n## English\r\n\r\n### New\r\n- On Android, play all videos from a Pornhub creator in their original order, or resume the queue and playback position from your library. In incognito mode, your queue position is kept only for the current session.\r\n\r\n### Fixes\r\n- Opening the license page no longer switches the interface to English. Worldbook terms now update when the app follows a system language change.\r\n- Fixed an error that reported invalid version information when checking for app updates.\r\n- Fixed playback links failing to load for some AI dramas on Windows and restored the original error message when a site request fails.\r\n- Fixed a Windows shutdown hang that could occur after opening a site.\r\n- Windows shortcuts, the taskbar, the title bar and the installer now show the app icon.\r\n\r\n### Plugin updates\r\n- Pornhub 0.0.14 supports browsing a creator’s full video list page by page.\r\n\r\n### Notes\r\n- If an older version reports invalid version information, download the package for your device from this GitHub release and install it over your existing copy.",
+          "buildVersion": "87"
         }
       ]
     },
@@ -43,7 +44,8 @@
           "minOSVersion": "15.0",
           "date": "2026-11-14T08:11:53Z",
           "downloadURL": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/2.2.1/PiliPlus_ios_2.2.1%2B5655.ipa",
-          "localizedDescription": "支持管理粉丝勋章\r\n支持进入直播间自动佩戴对应粉丝牌，默认关\r\n动态支持查看全文 https://github.com/bggRGjQaUbCoE/PiliPlus/issues/3420#issuecomment-6716986635\r\n支持更新已缓存视频的合集信息\r\n支持缓存/更新视频字幕、分段信息、音量均衡信息\r\n支持桌面端推荐 #3463 by @liaolon\r\n直播画中画、媒体通知添加刷新、弹幕显示按钮\r\n直播支持上报心跳、观看直播增加亲密度 #2073\r\n楼中楼评论支持线程式显示、保存评论链 #3351 by @My-Responsitories\r\n\r\n修复 bug\r\n修复音视频音频焦点问题 #2702\r\n修复部分视频评论显示不全 #3504\r\n修复私信失效卡片显示 #3481 by @HChaZZY\r\n修复动态详情页刷新指示器 #3477 by @PYH0809\r\n修复 iOS 登录验证码验证 #3484 by @ngbyspy\r\n修复 iOS 直播全屏底部边距 #3499 by @freejool\r\n修复 #3553 by @Tobiichi-Origuchi\r\n修复乐播旧控制地址导致的投屏失败 #3507 by @TG-Twilight\r\n修复 niri 退出画中画导致鼠标操作异常 #3471 by @Tobiichi-Origuchi\r\n修复播放器音量超过 100% 后的削波失真 #3448 by @No-World co-by @My-Responsitories"
+          "localizedDescription": "支持管理粉丝勋章\r\n支持进入直播间自动佩戴对应粉丝牌，默认关\r\n动态支持查看全文 https://github.com/bggRGjQaUbCoE/PiliPlus/issues/3420#issuecomment-6716986635\r\n支持更新已缓存视频的合集信息\r\n支持缓存/更新视频字幕、分段信息、音量均衡信息\r\n支持桌面端推荐 #3463 by @liaolon\r\n直播画中画、媒体通知添加刷新、弹幕显示按钮\r\n直播支持上报心跳、观看直播增加亲密度 #2073\r\n楼中楼评论支持线程式显示、保存评论链 #3351 by @My-Responsitories\r\n\r\n修复 bug\r\n修复音视频音频焦点问题 #2702\r\n修复部分视频评论显示不全 #3504\r\n修复私信失效卡片显示 #3481 by @HChaZZY\r\n修复动态详情页刷新指示器 #3477 by @PYH0809\r\n修复 iOS 登录验证码验证 #3484 by @ngbyspy\r\n修复 iOS 直播全屏底部边距 #3499 by @freejool\r\n修复 #3553 by @Tobiichi-Origuchi\r\n修复乐播旧控制地址导致的投屏失败 #3507 by @TG-Twilight\r\n修复 niri 退出画中画导致鼠标操作异常 #3471 by @Tobiichi-Origuchi\r\n修复播放器音量超过 100% 后的削波失真 #3448 by @No-World co-by @My-Responsitories",
+          "buildVersion": "5655"
         }
       ]
     },
@@ -63,7 +65,8 @@
           "minOSVersion": "15.3",
           "date": "2026-12-04T00:00:00Z",
           "downloadURL": "https://dl.javrocket.top/v2.3.2/AvPlay-2.3.2.ipa",
-          "localizedDescription": "https://javrocket.top/"
+          "localizedDescription": "https://javrocket.top/",
+          "buildVersion": "2030201"
         }
       ]
     },
@@ -83,7 +86,8 @@
           "minOSVersion": "16.0",
           "date": "2026-12-10T00:49:29Z",
           "downloadURL": "https://github.com/ios151/Insav-releases/releases/download/v1.3.2-7/Insav-unsigned.ipa",
-          "localizedDescription": "## 1.3.2 (build 7)\n\n- 连不上时的提示更清楚了：「安全连接失败（证书）」现在会说明是哪种原因、该怎么办，比如手机系统里的证书名单太旧、需要更新 iOS，或者是代理 / 抓包工具在解密。提示末尾带一个诊断码（形如 -1202），截图发给作者就能看出是哪种\n- 修复：手机系统的证书名单太旧时，原来会误弹「检测到抓包」，让人去关脚本，其实关了也没用；现在不再弹，改成告诉你更新 iOS\n- 其余功能同 1.3.1 (6)\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。"
+          "localizedDescription": "## 1.3.2 (build 7)\n\n- 连不上时的提示更清楚了：「安全连接失败（证书）」现在会说明是哪种原因、该怎么办，比如手机系统里的证书名单太旧、需要更新 iOS，或者是代理 / 抓包工具在解密。提示末尾带一个诊断码（形如 -1202），截图发给作者就能看出是哪种\n- 修复：手机系统的证书名单太旧时，原来会误弹「检测到抓包」，让人去关脚本，其实关了也没用；现在不再弹，改成告诉你更新 iOS\n- 其余功能同 1.3.1 (6)\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。",
+          "buildVersion": "7"
         }
       ]
     },
@@ -103,7 +107,8 @@
           "minOSVersion": "16.4",
           "date": "2026-10-10T06:07:37Z",
           "downloadURL": "https://github.com/infinityf4p/TiebaPure-iOS/releases/download/v1.4.15/TiebaPure-v1.4.15-unsigned.ipa",
-          "localizedDescription": "## What's included\n\n- Stabilizes Home tab reselection and refresh behavior after scrolling.\n- Returning from a thread or search now closes that screen first; the next Home tap refreshes the feed.\n- A Home tap during an in-flight refresh returns to the top without creating a duplicate request.\n- Bumps the app and Open In extension to version `1.4.15` (build `59`).\n\n## Download\n\n`TiebaPure-v1.4.15-unsigned.ipa` is an intentionally unsigned arm64 IPA for local installation/signing.\n\n- Minimum iOS: `16.4`\n- Commit: `5a87225190d6a79b1e3ad3b7d846edd407d416c7`\n- SHA-256: `28fbe31e673b1f2769043456324521afd87d04ade8d92d33832e967c19c31123`\n\nCI `ci-ok` passed on PR #86, including unit tests, iOS compatibility checks, UI smoke tests, iPad layout tests, and the Release build."
+          "localizedDescription": "## What's included\n\n- Stabilizes Home tab reselection and refresh behavior after scrolling.\n- Returning from a thread or search now closes that screen first; the next Home tap refreshes the feed.\n- A Home tap during an in-flight refresh returns to the top without creating a duplicate request.\n- Bumps the app and Open In extension to version `1.4.15` (build `59`).\n\n## Download\n\n`TiebaPure-v1.4.15-unsigned.ipa` is an intentionally unsigned arm64 IPA for local installation/signing.\n\n- Minimum iOS: `16.4`\n- Commit: `5a87225190d6a79b1e3ad3b7d846edd407d416c7`\n- SHA-256: `28fbe31e673b1f2769043456324521afd87d04ade8d92d33832e967c19c31123`\n\nCI `ci-ok` passed on PR #86, including unit tests, iOS compatibility checks, UI smoke tests, iPad layout tests, and the Release build.",
+          "buildVersion": "59"
         }
       ]
     },
@@ -123,7 +128,8 @@
           "minOSVersion": "26.0",
           "date": "2026-12-10T19:13:36Z",
           "downloadURL": "https://github.com/81199000/DouDuo/releases/download/v2.3.0/DouDuo-2.3.0-unsigned.ipa",
-          "localizedDescription": "# 抖多 2.3.0 · 画中画连播 · 群聊续火花 · 双指手势自定义\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 感谢贡献者\n- 群聊续火花、多选会话、「对方真能看到才算成功」的送达校验、网页登录账号也能续火花，以及当前视频优先下载、预加载不抢带宽，来自 [@linmuxuan](https://github.com/linmuxuan) 的提交（[#105](https://github.com/81199000/DouDuo/pull/105)、[#108](https://github.com/81199000/DouDuo/pull/108)），谢谢！\n\n## 画中画\n- 小窗里播完自动切下一条，画面和声音一起换；跟「自动连播」设置走，关了就循环当前这条。\n- 小窗连播自动跳过直播间和图文；切换时不再停在暂停状态。\n\n## 私信与续火花\n- 续火花可以多选会话，群聊也能续。\n- 发出后确认对方能看到才算成功，没确认会过一会儿重试，不会当天锁死。\n- 网页登录的账号不再被误判「需要先登录」。\n\n## 手势\n- 双指上、下、左、右四个方向的动作可以在设置里自己选。\n\n## 播放\n- 当前在看的视频优先下载，后面的预加载排队，弱网下起播更快。\n- 沉浸模式横滑快进时显示预览和进度条。\n- 竖屏手机打开评论时，横屏视频移到面板上方，不被挡住。\n- 图集里的实况照片会循环播放它的短视频。\n\n## 直播\n- 清晰度菜单补上「原画」。\n- 弹幕黑描边改成单独绘制，白字更清楚。\n- 简洁模式预览状态下，横屏按钮让开右侧功能栏。\n\n## 通知\n- 新增「通知」：新功能、使用教程会推送到 App 里，打开时弹一次；设置 →「反馈与通知」→「通知」可以随时看历史。\n\n## 其他\n- 评论区里作者本人的评论和回复带「作者」标记。\n- 私信分享的视频被隐藏时，点头像仍能进作者主页。\n- 未登录搜索时直接提示先登录。\n- 冷启动丢了登录会自动恢复。\n- 储存空间新增缓存上限，超出自动清理（不含离线视频）。\n- 关于页「关注我们」「我们的其他 App」改从官网拉取，内容以后随时更新。\n\n## 验证\n作者在 iPhone Duo 上真机验证过：画中画自动连播与跳过直播间、续火花多选（含群聊）、双指手势自定义。\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)，官网 [oneduo.app](https://oneduo.app) 是长期固定入口。"
+          "localizedDescription": "# 抖多 2.3.0 · 画中画连播 · 群聊续火花 · 双指手势自定义\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 感谢贡献者\n- 群聊续火花、多选会话、「对方真能看到才算成功」的送达校验、网页登录账号也能续火花，以及当前视频优先下载、预加载不抢带宽，来自 [@linmuxuan](https://github.com/linmuxuan) 的提交（[#105](https://github.com/81199000/DouDuo/pull/105)、[#108](https://github.com/81199000/DouDuo/pull/108)），谢谢！\n\n## 画中画\n- 小窗里播完自动切下一条，画面和声音一起换；跟「自动连播」设置走，关了就循环当前这条。\n- 小窗连播自动跳过直播间和图文；切换时不再停在暂停状态。\n\n## 私信与续火花\n- 续火花可以多选会话，群聊也能续。\n- 发出后确认对方能看到才算成功，没确认会过一会儿重试，不会当天锁死。\n- 网页登录的账号不再被误判「需要先登录」。\n\n## 手势\n- 双指上、下、左、右四个方向的动作可以在设置里自己选。\n\n## 播放\n- 当前在看的视频优先下载，后面的预加载排队，弱网下起播更快。\n- 沉浸模式横滑快进时显示预览和进度条。\n- 竖屏手机打开评论时，横屏视频移到面板上方，不被挡住。\n- 图集里的实况照片会循环播放它的短视频。\n\n## 直播\n- 清晰度菜单补上「原画」。\n- 弹幕黑描边改成单独绘制，白字更清楚。\n- 简洁模式预览状态下，横屏按钮让开右侧功能栏。\n\n## 通知\n- 新增「通知」：新功能、使用教程会推送到 App 里，打开时弹一次；设置 →「反馈与通知」→「通知」可以随时看历史。\n\n## 其他\n- 评论区里作者本人的评论和回复带「作者」标记。\n- 私信分享的视频被隐藏时，点头像仍能进作者主页。\n- 未登录搜索时直接提示先登录。\n- 冷启动丢了登录会自动恢复。\n- 储存空间新增缓存上限，超出自动清理（不含离线视频）。\n- 关于页「关注我们」「我们的其他 App」改从官网拉取，内容以后随时更新。\n\n## 验证\n作者在 iPhone Duo 上真机验证过：画中画自动连播与跳过直播间、续火花多选（含群聊）、双指手势自定义。\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)，官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
+          "buildVersion": "151"
         }
       ]
     },
@@ -143,7 +149,8 @@
           "minOSVersion": "16.0",
           "date": "2026-12-10T16:41:14Z",
           "downloadURL": "https://github.com/Ryderwe/ReelFlow-Flutter-Releases/releases/download/v5.2.1%2B261211/ReelFlow-v5.2.1%2B261211-ios-unsigned.ipa",
-          "localizedDescription": "### ✨ 新增功能\n- 底部导航栏支持长按 / 上拉手势快捷菜单，快速切换常用站点与媒体库\n- 搜索页新增 TMDB 片库浏览、多条件筛选与搜索\n- 新增网盘分享链接解析与推送播放\n- 新增 iOS / Android 悬浮画中画小窗播放\n- 支持本地猫源 ZIP 包导入与更新\n\n### 🛠 修复与优化\n- 优化字幕显示、HDR / 杜比视界播放、弹幕与画面流畅度\n- 优化界面布局、4K 海报加载、分季匹配与桌面端适配\n- 修复多端同步、Trakt 与检查更新问题"
+          "localizedDescription": "### ✨ 新增功能\n- 底部导航栏支持长按 / 上拉手势快捷菜单，快速切换常用站点与媒体库\n- 搜索页新增 TMDB 片库浏览、多条件筛选与搜索\n- 新增网盘分享链接解析与推送播放\n- 新增 iOS / Android 悬浮画中画小窗播放\n- 支持本地猫源 ZIP 包导入与更新\n\n### 🛠 修复与优化\n- 优化字幕显示、HDR / 杜比视界播放、弹幕与画面流畅度\n- 优化界面布局、4K 海报加载、分季匹配与桌面端适配\n- 修复多端同步、Trakt 与检查更新问题",
+          "buildVersion": "261211"
         }
       ]
     },
@@ -163,7 +170,8 @@
           "minOSVersion": "16.4",
           "date": "2026-11-25T07:00:41Z",
           "downloadURL": "https://github.com/huamurui/zhihu-minus-minus/releases/download/v0.10.1/zhihu-minus-minus-v0.10.1-unsigned.ipa",
-          "localizedDescription": "uiux小调整；安卓低版本登录修复与性能优化；安卓14+预测性返回（可关闭）；ios 换 xcode27 打包。\r\n\r\n### What's Changed\r\n\r\n* Android 单栏预测性返回与设备圆角（v0.10.1） by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/212\r\n* fix(android): 修复回答横滑误返回，让预览从起手侧露出 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/218\r\n* 增加可切换的信息流性能模式，并记录 Android 8.1 实测 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/223\r\n* 修复 Windows 本地 Release 包冷启动时的 Sentry 模块缺失 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/220\r\n* 修复 Android 8 平板冷启动后无法恢复登录的问题 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/221\r\n* 修复 Android 8 登录恢复，优化正文加载与信息流滚动 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/222\r\n* 固定「最近发布」顶栏并简化翻页控件 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/224\r\n* 统一自绘顶栏返回按钮，补齐文章和游客预览的返回入口 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/225\r\n* 调整回答详情顶栏显隐，增加滚动条越界压缩效果 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/226\r\n* 支持整张底部面板下拉关闭，优化弹出动效 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/227\r\n\r\n\r\n**Full Changelog**: https://github.com/huamurui/zhihu-minus-minus/compare/v0.10.0...v0.10.1"
+          "localizedDescription": "uiux小调整；安卓低版本登录修复与性能优化；安卓14+预测性返回（可关闭）；ios 换 xcode27 打包。\r\n\r\n### What's Changed\r\n\r\n* Android 单栏预测性返回与设备圆角（v0.10.1） by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/212\r\n* fix(android): 修复回答横滑误返回，让预览从起手侧露出 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/218\r\n* 增加可切换的信息流性能模式，并记录 Android 8.1 实测 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/223\r\n* 修复 Windows 本地 Release 包冷启动时的 Sentry 模块缺失 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/220\r\n* 修复 Android 8 平板冷启动后无法恢复登录的问题 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/221\r\n* 修复 Android 8 登录恢复，优化正文加载与信息流滚动 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/222\r\n* 固定「最近发布」顶栏并简化翻页控件 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/224\r\n* 统一自绘顶栏返回按钮，补齐文章和游客预览的返回入口 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/225\r\n* 调整回答详情顶栏显隐，增加滚动条越界压缩效果 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/226\r\n* 支持整张底部面板下拉关闭，优化弹出动效 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/227\r\n\r\n\r\n**Full Changelog**: https://github.com/huamurui/zhihu-minus-minus/compare/v0.10.0...v0.10.1",
+          "buildVersion": "1"
         }
       ]
     },
@@ -183,7 +191,8 @@
           "minOSVersion": "12.0",
           "date": "2026-09-10T02:02:27Z",
           "downloadURL": "https://github.com/verback2308/Opaline/releases/download/1.12.0/Opaline_1.12.0.ipa",
-          "localizedDescription": "**New**\n\n- Hold anywhere on the video to seek ([#116](https://github.com/verback2308/Opaline/issues/116)). Press and hold on the picture, then drag sideways. The seek bar follows your finger and the video jumps where you let go, so you no longer have to hit the thin bar at the bottom. The taps you already know still work: the sides seek, the middle pauses.\n- Search inside a channel ([#117](https://github.com/verback2308/Opaline/issues/117)). Channel pages have a magnifier now, and whatever you type there searches that channel only. YouTube serves no filters for this kind of search, so there are none in the app either.\n- Get a downloaded video out of the app ([#115](https://github.com/verback2308/Opaline/issues/115)). The menu on a downloaded video has a new \"Save to Files\" row that hands the file to the usual iOS share sheet, so it can go to Files, Photos, AirDrop or another app. It is named after the video, and only the video leaves: subtitles, comments and the saved page stay where they were.\n- Clear the whole search history at once ([#121](https://github.com/verback2308/Opaline/issues/121)). The last row under Recent searches wipes the list, and it asks first.\n\n**Fixes**\n\n- The mini player no longer sits on top of the tab bar ([#118](https://github.com/verback2308/Opaline/issues/118)). Tapping a tab behind the collapsed player switches to that tab instead of reopening the video.\n- Stereo no longer gets spatialized on AirPods ([#119](https://github.com/verback2308/Opaline/issues/119)). Ordinary two-channel sound was being turned into a fake surround field that moved when you turned your head. Video that really is multichannel still spatializes.\n- The \"...\" menu stops closing on its own ([#128](https://github.com/verback2308/Opaline/issues/128)). It was reacting to the device being tilted or put down, which made it look random when you held the phone in your hand.\n\n**Also**\n\n- If your device is older than Opaline supports, the README now points at [a downport for iOS 9](https://github.com/Joeviocoe/Opaline) by another developer, which runs on the iPad 2, iPad 3, iPad mini and iPhone 4S ([#125](https://github.com/verback2308/Opaline/issues/125))."
+          "localizedDescription": "**New**\n\n- Hold anywhere on the video to seek ([#116](https://github.com/verback2308/Opaline/issues/116)). Press and hold on the picture, then drag sideways. The seek bar follows your finger and the video jumps where you let go, so you no longer have to hit the thin bar at the bottom. The taps you already know still work: the sides seek, the middle pauses.\n- Search inside a channel ([#117](https://github.com/verback2308/Opaline/issues/117)). Channel pages have a magnifier now, and whatever you type there searches that channel only. YouTube serves no filters for this kind of search, so there are none in the app either.\n- Get a downloaded video out of the app ([#115](https://github.com/verback2308/Opaline/issues/115)). The menu on a downloaded video has a new \"Save to Files\" row that hands the file to the usual iOS share sheet, so it can go to Files, Photos, AirDrop or another app. It is named after the video, and only the video leaves: subtitles, comments and the saved page stay where they were.\n- Clear the whole search history at once ([#121](https://github.com/verback2308/Opaline/issues/121)). The last row under Recent searches wipes the list, and it asks first.\n\n**Fixes**\n\n- The mini player no longer sits on top of the tab bar ([#118](https://github.com/verback2308/Opaline/issues/118)). Tapping a tab behind the collapsed player switches to that tab instead of reopening the video.\n- Stereo no longer gets spatialized on AirPods ([#119](https://github.com/verback2308/Opaline/issues/119)). Ordinary two-channel sound was being turned into a fake surround field that moved when you turned your head. Video that really is multichannel still spatializes.\n- The \"...\" menu stops closing on its own ([#128](https://github.com/verback2308/Opaline/issues/128)). It was reacting to the device being tilted or put down, which made it look random when you held the phone in your hand.\n\n**Also**\n\n- If your device is older than Opaline supports, the README now points at [a downport for iOS 9](https://github.com/Joeviocoe/Opaline) by another developer, which runs on the iPad 2, iPad 3, iPad mini and iPhone 4S ([#125](https://github.com/verback2308/Opaline/issues/125)).",
+          "buildVersion": "600"
         }
       ]
     },
@@ -203,7 +212,8 @@
           "minOSVersion": "15.0",
           "date": "2026-12-10T02:30:56Z",
           "downloadURL": "https://github.com/AprDeci/bili-music/releases/download/v1.14.2/bili-music-v1.14.2.ipa",
-          "localizedDescription": "**bili-music v1.14.2**\r\n\r\n## 修复\r\n- windows搜索框焦点丢失,暂时通过一直显示清除按钮规避(https://github.com/flutter/flutter/issues/197193)\r\n- 分章节歌曲歌词跳转可能导致跳到下一曲\r\n\r\n## 调整\r\n\r\n- 安卓去除nativeapi.so,减小体积\r\n\r\n**Full Changelog**: https://github.com/AprDeci/bili-music/compare/v1.14.1...v1.14.2"
+          "localizedDescription": "**bili-music v1.14.2**\r\n\r\n## 修复\r\n- windows搜索框焦点丢失,暂时通过一直显示清除按钮规避(https://github.com/flutter/flutter/issues/197193)\r\n- 分章节歌曲歌词跳转可能导致跳到下一曲\r\n\r\n## 调整\r\n\r\n- 安卓去除nativeapi.so,减小体积\r\n\r\n**Full Changelog**: https://github.com/AprDeci/bili-music/compare/v1.14.1...v1.14.2",
+          "buildVersion": "1.14.2"
         }
       ]
     },
@@ -223,7 +233,8 @@
           "minOSVersion": "26.5",
           "date": "2026-11-03T01:44:16Z",
           "downloadURL": "https://github.com/bidabrain/hupuX/releases/download/v1.8.19/HupuX-unsigned.ipa",
-          "localizedDescription": "https://github.com/bidabrain/hupuX/releases/tag/v1.8.19"
+          "localizedDescription": "https://github.com/bidabrain/hupuX/releases/tag/v1.8.19",
+          "buildVersion": "32"
         }
       ]
     },
@@ -243,7 +254,8 @@
           "minOSVersion": "15.0",
           "date": "2026-12-10T01:11:41Z",
           "downloadURL": "https://github.com/bdvajstudio/javdb/releases/download/v1.9.44/jdb_official_v1.9.44.21.ipa",
-          "localizedDescription": "1. 影片分享卡片：影片詳情頁右上選單可生成影片卡片，多款模板可選，一鍵保存到相冊\r\n2. 短評卡片：各短評列表都能把短評生成卡片保存分享\r\n3. 清單詳情頁支援「批量移除」影片\r\n4. 近期瀏覽支援多選移除\r\n5. 磁鏈列表新增排序（日期、文件大小、文件數），會記住上次的選擇\r\n6. 找磁鏈結果選單新增「使用Pikpak打開」\r\n7. 影片標題後的「[翻譯]」回來了，可在「我的」設定裡選擇 Bing、Google 或百度翻譯；長按標題可整段選取\r\n8. 啟動公告可選「30 天內不再提醒」，首頁新增「公告」按鈕，更新提示中也能查看公告取得最新網址\r\n9. 關於頁顯示其他可用網址\r\n10. 看短評分頁內容優化\r\n11. 其他優化和BUG修復\r\n\r\n⚠️ Android 版系統要求： Android 10+\r\n⚠️ iOS 版系統要求: iOS 15+, 請使用如 [sideloadly](https://sideloadly.io/) 和 [altstore](https://altstore.io/)工具的側載安裝。"
+          "localizedDescription": "1. 影片分享卡片：影片詳情頁右上選單可生成影片卡片，多款模板可選，一鍵保存到相冊\r\n2. 短評卡片：各短評列表都能把短評生成卡片保存分享\r\n3. 清單詳情頁支援「批量移除」影片\r\n4. 近期瀏覽支援多選移除\r\n5. 磁鏈列表新增排序（日期、文件大小、文件數），會記住上次的選擇\r\n6. 找磁鏈結果選單新增「使用Pikpak打開」\r\n7. 影片標題後的「[翻譯]」回來了，可在「我的」設定裡選擇 Bing、Google 或百度翻譯；長按標題可整段選取\r\n8. 啟動公告可選「30 天內不再提醒」，首頁新增「公告」按鈕，更新提示中也能查看公告取得最新網址\r\n9. 關於頁顯示其他可用網址\r\n10. 看短評分頁內容優化\r\n11. 其他優化和BUG修復\r\n\r\n⚠️ Android 版系統要求： Android 10+\r\n⚠️ iOS 版系統要求: iOS 15+, 請使用如 [sideloadly](https://sideloadly.io/) 和 [altstore](https://altstore.io/)工具的側載安裝。",
+          "buildVersion": "1.9.44"
         }
       ]
     },
@@ -263,7 +275,8 @@
           "minOSVersion": "16.0",
           "date": "2026-12-10T03:11:36Z",
           "downloadURL": "https://github.com/ios151/One-releases/releases/download/v2.0.1-25/One-unsigned.ipa",
-          "localizedDescription": "## 2.0.1 (build 25)\n\n- 改进：去掉直播入口\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。"
+          "localizedDescription": "## 2.0.1 (build 25)\n\n- 改进：去掉直播入口\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。",
+          "buildVersion": "25"
         }
       ]
     }

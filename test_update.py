@@ -58,12 +58,18 @@ class FeedTests(unittest.TestCase):
             u.av_release(page.replace("dl.javrocket.top", "other.example"))
 
     def test_failure_isolation(self):
-        old = dict(bundleIdentifier=self.cfg["bundle"])
+        old = dict(bundleIdentifier=self.cfg["bundle"], versions=[dict(version="1", buildNumber="1.2")])
         other = dict(name="Second", bundle="second")
         new = dict(bundleIdentifier="second", versions=[dict(version="2", buildNumber="3")])
         with patch.object(u, "update", side_effect=[ValueError("wrong IPA"), new]), \
                 contextlib.redirect_stderr(io.StringIO()):
-            self.assertEqual(u.build([self.cfg, other], [old]), ([old, new], ["Demo"]))
+            apps, failures = u.build([self.cfg, other], [old])
+        self.assertEqual(failures, ["Demo"])
+        self.assertEqual([a["bundleIdentifier"] for a in apps], [self.cfg["bundle"], "second"])
+        for app, build in zip(apps, ["1.2", "3"]):
+            version = app["versions"][0]
+            self.assertEqual(version["buildNumber"], build)
+            self.assertEqual(version["buildVersion"], build)
 
     def test_legacy_release_line(self):
         releases = [dict(self.stable, tag_name="v5.2.1+261211"),
