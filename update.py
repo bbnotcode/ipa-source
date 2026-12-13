@@ -144,7 +144,7 @@ def update(cfg, old):
     version.update(date=stamp, downloadURL=release["url"], localizedDescription=release["notes"])
     name = cfg["name"]
     return dict(name=name, bundleIdentifier=cfg["bundle"], developerName=author,
-                subtitle=cfg.get("hint") or f"{stamp[:10]} · {author}", iconURL=image,
+                subtitle=f"{stamp[:10]} · {author}", iconURL=image,
                 localizedDescription=release["notes"], versions=[version])
 
 

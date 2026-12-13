@@ -38,17 +38,10 @@
     ]
   },
   {
-    "name": "ReelFlow（原包名）",
+    "name": "ReelFlow",
     "repo": "Ryderwe/ReelFlow-Flutter-Releases",
     "bundle": "app.reelflow.flutter.reelflow",
-    "tagPrefix": "v1.",
-    "hint": "1.x · 原包名"
-  },
-  {
-    "name": "ReelFlow（新包名）",
-    "repo": "Ryderwe/ReelFlow-Flutter-Releases",
-    "bundle": "com.reelflow.app",
-    "hint": "独立安装 · 与 1.x 包名不同"
+    "tagPrefix": "v1."
   },
   {
     "name": "知乎--",
