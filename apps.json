@@ -105,6 +105,186 @@
           "localizedDescription": "## What's included\n\n- Stabilizes Home tab reselection and refresh behavior after scrolling.\n- Returning from a thread or search now closes that screen first; the next Home tap refreshes the feed.\n- A Home tap during an in-flight refresh returns to the top without creating a duplicate request.\n- Bumps the app and Open In extension to version `1.4.15` (build `59`).\n\n## Download\n\n`TiebaPure-v1.4.15-unsigned.ipa` is an intentionally unsigned arm64 IPA for local installation/signing.\n\n- Minimum iOS: `16.4`\n- Commit: `5a87225190d6a79b1e3ad3b7d846edd407d416c7`\n- SHA-256: `28fbe31e673b1f2769043456324521afd87d04ade8d92d33832e967c19c31123`\n\nCI `ci-ok` passed on PR #86, including unit tests, iOS compatibility checks, UI smoke tests, iPad layout tests, and the Release build."
         }
       ]
+    },
+    {
+      "name": "抖多",
+      "bundleIdentifier": "me.rrmm.douduo",
+      "developerName": "81199000",
+      "subtitle": "2026-12-10 · 81199000",
+      "iconURL": "https://raw.githubusercontent.com/81199000/DouDuo/v2.3.0/DouDuo/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
+      "localizedDescription": "# 抖多 2.3.0 · 画中画连播 · 群聊续火花 · 双指手势自定义\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 感谢贡献者\n- 群聊续火花、多选会话、「对方真能看到才算成功」的送达校验、网页登录账号也能续火花，以及当前视频优先下载、预加载不抢带宽，来自 [@linmuxuan](https://github.com/linmuxuan) 的提交（[#105](https://github.com/81199000/DouDuo/pull/105)、[#108](https://github.com/81199000/DouDuo/pull/108)），谢谢！\n\n## 画中画\n- 小窗里播完自动切下一条，画面和声音一起换；跟「自动连播」设置走，关了就循环当前这条。\n- 小窗连播自动跳过直播间和图文；切换时不再停在暂停状态。\n\n## 私信与续火花\n- 续火花可以多选会话，群聊也能续。\n- 发出后确认对方能看到才算成功，没确认会过一会儿重试，不会当天锁死。\n- 网页登录的账号不再被误判「需要先登录」。\n\n## 手势\n- 双指上、下、左、右四个方向的动作可以在设置里自己选。\n\n## 播放\n- 当前在看的视频优先下载，后面的预加载排队，弱网下起播更快。\n- 沉浸模式横滑快进时显示预览和进度条。\n- 竖屏手机打开评论时，横屏视频移到面板上方，不被挡住。\n- 图集里的实况照片会循环播放它的短视频。\n\n## 直播\n- 清晰度菜单补上「原画」。\n- 弹幕黑描边改成单独绘制，白字更清楚。\n- 简洁模式预览状态下，横屏按钮让开右侧功能栏。\n\n## 通知\n- 新增「通知」：新功能、使用教程会推送到 App 里，打开时弹一次；设置 →「反馈与通知」→「通知」可以随时看历史。\n\n## 其他\n- 评论区里作者本人的评论和回复带「作者」标记。\n- 私信分享的视频被隐藏时，点头像仍能进作者主页。\n- 未登录搜索时直接提示先登录。\n- 冷启动丢了登录会自动恢复。\n- 储存空间新增缓存上限，超出自动清理（不含离线视频）。\n- 关于页「关注我们」「我们的其他 App」改从官网拉取，内容以后随时更新。\n\n## 验证\n作者在 iPhone Duo 上真机验证过：画中画自动连播与跳过直播间、续火花多选（含群聊）、双指手势自定义。\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)，官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
+      "versions": [
+        {
+          "version": "2.3.0",
+          "buildNumber": "151",
+          "size": 22719774,
+          "sha256": "787cda07e2a859bf9797f933303a9463c27b644eea388e55f6ded3ee5ef9be8e",
+          "minOSVersion": "26.0",
+          "date": "2026-12-10T19:13:36Z",
+          "downloadURL": "https://github.com/81199000/DouDuo/releases/download/v2.3.0/DouDuo-2.3.0-unsigned.ipa",
+          "localizedDescription": "# 抖多 2.3.0 · 画中画连播 · 群聊续火花 · 双指手势自定义\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 感谢贡献者\n- 群聊续火花、多选会话、「对方真能看到才算成功」的送达校验、网页登录账号也能续火花，以及当前视频优先下载、预加载不抢带宽，来自 [@linmuxuan](https://github.com/linmuxuan) 的提交（[#105](https://github.com/81199000/DouDuo/pull/105)、[#108](https://github.com/81199000/DouDuo/pull/108)），谢谢！\n\n## 画中画\n- 小窗里播完自动切下一条，画面和声音一起换；跟「自动连播」设置走，关了就循环当前这条。\n- 小窗连播自动跳过直播间和图文；切换时不再停在暂停状态。\n\n## 私信与续火花\n- 续火花可以多选会话，群聊也能续。\n- 发出后确认对方能看到才算成功，没确认会过一会儿重试，不会当天锁死。\n- 网页登录的账号不再被误判「需要先登录」。\n\n## 手势\n- 双指上、下、左、右四个方向的动作可以在设置里自己选。\n\n## 播放\n- 当前在看的视频优先下载，后面的预加载排队，弱网下起播更快。\n- 沉浸模式横滑快进时显示预览和进度条。\n- 竖屏手机打开评论时，横屏视频移到面板上方，不被挡住。\n- 图集里的实况照片会循环播放它的短视频。\n\n## 直播\n- 清晰度菜单补上「原画」。\n- 弹幕黑描边改成单独绘制，白字更清楚。\n- 简洁模式预览状态下，横屏按钮让开右侧功能栏。\n\n## 通知\n- 新增「通知」：新功能、使用教程会推送到 App 里，打开时弹一次；设置 →「反馈与通知」→「通知」可以随时看历史。\n\n## 其他\n- 评论区里作者本人的评论和回复带「作者」标记。\n- 私信分享的视频被隐藏时，点头像仍能进作者主页。\n- 未登录搜索时直接提示先登录。\n- 冷启动丢了登录会自动恢复。\n- 储存空间新增缓存上限，超出自动清理（不含离线视频）。\n- 关于页「关注我们」「我们的其他 App」改从官网拉取，内容以后随时更新。\n\n## 验证\n作者在 iPhone Duo 上真机验证过：画中画自动连播与跳过直播间、续火花多选（含群聊）、双指手势自定义。\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)，官网 [oneduo.app](https://oneduo.app) 是长期固定入口。"
+        }
+      ]
+    },
+    {
+      "name": "ReelFlow（原包名）",
+      "bundleIdentifier": "app.reelflow.flutter.reelflow",
+      "developerName": "Ryderwe",
+      "subtitle": "1.x · 原包名",
+      "iconURL": "https://github.com/Ryderwe.png",
+      "localizedDescription": "### ReelFlow v1.1.0 (Build 10) 更新日志\r\n\r\n#### ✨ 新增功能\r\n\r\n**播放体验**\r\n- **片头片尾跳过**：支持按剧集标记并手动/自动跳过片头和片尾，可通过 TMDB 跨站点复用标记并同步云备份，同时兼容 DLNA 投屏自动跳过片尾。\r\n- **下一集预加载与缓存**：新增「预加载下一集」开关，在播放接近尾声（短剧则提前）自动预解析并按需缓存下一集，切集起播更快。\r\n- **ISO 光盘镜像播放**：新增 ISO 镜像视频解析，支持 ISO9660、UDF 及 DVD 分段视频自动合并播放。\r\n- **播放界面标题 Logo**：支持在进度条上方展示影视标题 Logo，可在设置与播放器面板中选择「隐藏控制栏时移至左下角」「随控制栏隐藏」或「不显示」。\r\n- **记忆画面比例**：跨播放会话自动记住您选择的画面比例模式。\r\n- **智能屏幕常亮**：本地加载、播放与缓冲期间自动保持屏幕常亮，暂停、播完、出错、DLNA 投屏或退出后自动恢复系统休眠策略。\r\n- **实时网速显示优化**：完善 iOS / macOS Aether 新旧内核及加载前阶段的实时网速上报。\r\n\r\n**平台与内核**\r\n- **Windows 新增 Media Foundation 播放内核**：接入原生 Media Foundation 后端，并在 MPV 播放失败时支持自动回退。\r\n- **Windows 官方签名安装包与应用内升级**：新增免管理员权限的 x64 签名安装包（原地升级保留数据），支持应用内静默更新与自动重启，同时继续提供便携版 ZIP。\r\n- **Apple 旧系统播放内核适配**：为 iOS 16–18 与 macOS 14–15 适配 AE 6.89.1 播放内核，iOS 26+ 与 macOS 26+ 继续使用 AE 7.53.0。\r\n\r\n**TMDB 与会员权益**\r\n- **VIP 专享 TMDB 内置代理**：VIP 及以上会员可直接开启内置 TMDB API 与图片代理，无需手动填写密钥与代理地址，并支持接口与图片测速。\r\n- **TMDB 自定义配置增强**：支持自定义 API 地址、图片代理，并可独立保存访问令牌与 API 密钥（首选缺失时自动回退使用另一凭据），同步支持云备份。\r\n\r\n**首页、详情与弹幕**\r\n- **首页布局与轮播优化**：首页布局新增「继续观看」模块显示开关（默认开启）；首页轮播图在分类下方新增两行简介并优化标题布局。\r\n- **详情页与搜索增强**：搜索结果支持按站点聚合并展示结果数量；选集新增正序/倒序切换按钮（联动 TMDB 季标题）以及完整集名展开按钮。\r\n- **弹幕按行数设置范围**：弹幕显示区域改为 1–15 行及全屏档位（默认 5 行），兼容旧版百分比配置并支持云备份。\r\n\r\n#### 🔧 优化与修复\r\n\r\n- **Windows 体验优化**：修复无边框全屏体验与窗口恢复状态，优化页面转场流畅度及 MPV 视频渲染稳定性，减少切场闪帧与卡顿。\r\n- **macOS Intel 播放修复**：修复 Intel 芯片 Mac 上播放异常或失败的问题。\r\n- **播放源与缓存代理兼容性**：优化 HLS 播放列表、分段请求、CDN 跨源重定向、自定义 Cookie 及各平台请求头处理，并延长源解析超时时间。\r\n- **界面对比度与外观修复**：修复播放器样式面板、深色玻璃浮层及移动端首页底部导航栏的前景文字与图标对比度。\r\n- **液态玻璃交互优化**：开启「液态玻璃」前新增耗电、发热与掉帧风险的三重确认提示；修正 iOS 与 Android 底部导航栏对齐及安全区避让。\r\n- **浏览与视觉微调**：优化海报网格的响应式列数与窄屏间距（手机端稳定三列，极窄屏自动两列，宽屏自适应多列）；微调详情页与轮播图 MDBList 评分图标及字号。\r\n- **交互与设置优化**：修复订阅页启停站点、排序及返回列表时的加载闪烁问题；修复资料库卡片编辑器拖拽排序异常并扩大触控区域；宽屏布局下保存 AI 设置和首页布局后不再意外退出当前详情页。\r\n- **云备份可靠性提升**：优化超大 JSON 配置文件的备份处理，自动压缩并优先保留 Cookie、令牌与核心配置，避免因文件超限导致备份失败或凭据丢失。",
+      "versions": [
+        {
+          "version": "1.1.0",
+          "buildNumber": "10",
+          "size": 63984731,
+          "sha256": "a6c42bb31f7840503ced35d31dabc88502cb0d077afad4f87297caa7d169807e",
+          "minOSVersion": "16.0",
+          "date": "2026-12-08T12:29:39Z",
+          "downloadURL": "https://github.com/Ryderwe/ReelFlow-Flutter-Releases/releases/download/v1.1.0%2B10/ReelFlow-v1.1.0%2B10-ios-unsigned.ipa",
+          "localizedDescription": "### ReelFlow v1.1.0 (Build 10) 更新日志\r\n\r\n#### ✨ 新增功能\r\n\r\n**播放体验**\r\n- **片头片尾跳过**：支持按剧集标记并手动/自动跳过片头和片尾，可通过 TMDB 跨站点复用标记并同步云备份，同时兼容 DLNA 投屏自动跳过片尾。\r\n- **下一集预加载与缓存**：新增「预加载下一集」开关，在播放接近尾声（短剧则提前）自动预解析并按需缓存下一集，切集起播更快。\r\n- **ISO 光盘镜像播放**：新增 ISO 镜像视频解析，支持 ISO9660、UDF 及 DVD 分段视频自动合并播放。\r\n- **播放界面标题 Logo**：支持在进度条上方展示影视标题 Logo，可在设置与播放器面板中选择「隐藏控制栏时移至左下角」「随控制栏隐藏」或「不显示」。\r\n- **记忆画面比例**：跨播放会话自动记住您选择的画面比例模式。\r\n- **智能屏幕常亮**：本地加载、播放与缓冲期间自动保持屏幕常亮，暂停、播完、出错、DLNA 投屏或退出后自动恢复系统休眠策略。\r\n- **实时网速显示优化**：完善 iOS / macOS Aether 新旧内核及加载前阶段的实时网速上报。\r\n\r\n**平台与内核**\r\n- **Windows 新增 Media Foundation 播放内核**：接入原生 Media Foundation 后端，并在 MPV 播放失败时支持自动回退。\r\n- **Windows 官方签名安装包与应用内升级**：新增免管理员权限的 x64 签名安装包（原地升级保留数据），支持应用内静默更新与自动重启，同时继续提供便携版 ZIP。\r\n- **Apple 旧系统播放内核适配**：为 iOS 16–18 与 macOS 14–15 适配 AE 6.89.1 播放内核，iOS 26+ 与 macOS 26+ 继续使用 AE 7.53.0。\r\n\r\n**TMDB 与会员权益**\r\n- **VIP 专享 TMDB 内置代理**：VIP 及以上会员可直接开启内置 TMDB API 与图片代理，无需手动填写密钥与代理地址，并支持接口与图片测速。\r\n- **TMDB 自定义配置增强**：支持自定义 API 地址、图片代理，并可独立保存访问令牌与 API 密钥（首选缺失时自动回退使用另一凭据），同步支持云备份。\r\n\r\n**首页、详情与弹幕**\r\n- **首页布局与轮播优化**：首页布局新增「继续观看」模块显示开关（默认开启）；首页轮播图在分类下方新增两行简介并优化标题布局。\r\n- **详情页与搜索增强**：搜索结果支持按站点聚合并展示结果数量；选集新增正序/倒序切换按钮（联动 TMDB 季标题）以及完整集名展开按钮。\r\n- **弹幕按行数设置范围**：弹幕显示区域改为 1–15 行及全屏档位（默认 5 行），兼容旧版百分比配置并支持云备份。\r\n\r\n#### 🔧 优化与修复\r\n\r\n- **Windows 体验优化**：修复无边框全屏体验与窗口恢复状态，优化页面转场流畅度及 MPV 视频渲染稳定性，减少切场闪帧与卡顿。\r\n- **macOS Intel 播放修复**：修复 Intel 芯片 Mac 上播放异常或失败的问题。\r\n- **播放源与缓存代理兼容性**：优化 HLS 播放列表、分段请求、CDN 跨源重定向、自定义 Cookie 及各平台请求头处理，并延长源解析超时时间。\r\n- **界面对比度与外观修复**：修复播放器样式面板、深色玻璃浮层及移动端首页底部导航栏的前景文字与图标对比度。\r\n- **液态玻璃交互优化**：开启「液态玻璃」前新增耗电、发热与掉帧风险的三重确认提示；修正 iOS 与 Android 底部导航栏对齐及安全区避让。\r\n- **浏览与视觉微调**：优化海报网格的响应式列数与窄屏间距（手机端稳定三列，极窄屏自动两列，宽屏自适应多列）；微调详情页与轮播图 MDBList 评分图标及字号。\r\n- **交互与设置优化**：修复订阅页启停站点、排序及返回列表时的加载闪烁问题；修复资料库卡片编辑器拖拽排序异常并扩大触控区域；宽屏布局下保存 AI 设置和首页布局后不再意外退出当前详情页。\r\n- **云备份可靠性提升**：优化超大 JSON 配置文件的备份处理，自动压缩并优先保留 Cookie、令牌与核心配置，避免因文件超限导致备份失败或凭据丢失。"
+        }
+      ]
+    },
+    {
+      "name": "ReelFlow（新包名）",
+      "bundleIdentifier": "com.reelflow.app",
+      "developerName": "Ryderwe",
+      "subtitle": "独立安装 · 与 1.x 包名不同",
+      "iconURL": "https://github.com/Ryderwe.png",
+      "localizedDescription": "### ✨ 新增功能\n- 底部导航栏支持长按 / 上拉手势快捷菜单，快速切换常用站点与媒体库\n- 搜索页新增 TMDB 片库浏览、多条件筛选与搜索\n- 新增网盘分享链接解析与推送播放\n- 新增 iOS / Android 悬浮画中画小窗播放\n- 支持本地猫源 ZIP 包导入与更新\n\n### 🛠 修复与优化\n- 优化字幕显示、HDR / 杜比视界播放、弹幕与画面流畅度\n- 优化界面布局、4K 海报加载、分季匹配与桌面端适配\n- 修复多端同步、Trakt 与检查更新问题",
+      "versions": [
+        {
+          "version": "5.2.1",
+          "buildNumber": "261211",
+          "size": 64266421,
+          "sha256": "5d2057778f9cf1960fe6933558035fa6845eb7ff590814724f80b0e400d6477c",
+          "minOSVersion": "16.0",
+          "date": "2026-12-10T16:41:14Z",
+          "downloadURL": "https://github.com/Ryderwe/ReelFlow-Flutter-Releases/releases/download/v5.2.1%2B261211/ReelFlow-v5.2.1%2B261211-ios-unsigned.ipa",
+          "localizedDescription": "### ✨ 新增功能\n- 底部导航栏支持长按 / 上拉手势快捷菜单，快速切换常用站点与媒体库\n- 搜索页新增 TMDB 片库浏览、多条件筛选与搜索\n- 新增网盘分享链接解析与推送播放\n- 新增 iOS / Android 悬浮画中画小窗播放\n- 支持本地猫源 ZIP 包导入与更新\n\n### 🛠 修复与优化\n- 优化字幕显示、HDR / 杜比视界播放、弹幕与画面流畅度\n- 优化界面布局、4K 海报加载、分季匹配与桌面端适配\n- 修复多端同步、Trakt 与检查更新问题"
+        }
+      ]
+    },
+    {
+      "name": "知乎--",
+      "bundleIdentifier": "com.huamurui.ZhihuMinusMinus",
+      "developerName": "huamurui",
+      "subtitle": "2026-11-25 · huamurui",
+      "iconURL": "https://raw.githubusercontent.com/huamurui/zhihu-minus-minus/v0.10.1/src/assets/images/app-icons/default.png",
+      "localizedDescription": "uiux小调整；安卓低版本登录修复与性能优化；安卓14+预测性返回（可关闭）；ios 换 xcode27 打包。\r\n\r\n### What's Changed\r\n\r\n* Android 单栏预测性返回与设备圆角（v0.10.1） by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/212\r\n* fix(android): 修复回答横滑误返回，让预览从起手侧露出 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/218\r\n* 增加可切换的信息流性能模式，并记录 Android 8.1 实测 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/223\r\n* 修复 Windows 本地 Release 包冷启动时的 Sentry 模块缺失 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/220\r\n* 修复 Android 8 平板冷启动后无法恢复登录的问题 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/221\r\n* 修复 Android 8 登录恢复，优化正文加载与信息流滚动 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/222\r\n* 固定「最近发布」顶栏并简化翻页控件 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/224\r\n* 统一自绘顶栏返回按钮，补齐文章和游客预览的返回入口 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/225\r\n* 调整回答详情顶栏显隐，增加滚动条越界压缩效果 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/226\r\n* 支持整张底部面板下拉关闭，优化弹出动效 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/227\r\n\r\n\r\n**Full Changelog**: https://github.com/huamurui/zhihu-minus-minus/compare/v0.10.0...v0.10.1",
+      "versions": [
+        {
+          "version": "0.10.1",
+          "buildNumber": "1",
+          "size": 14916202,
+          "sha256": "a5f8a78eeb5a4ebef918a96f39c6dfabd6236579a42fd3b5949a9673e9928669",
+          "minOSVersion": "16.4",
+          "date": "2026-11-25T07:00:41Z",
+          "downloadURL": "https://github.com/huamurui/zhihu-minus-minus/releases/download/v0.10.1/zhihu-minus-minus-v0.10.1-unsigned.ipa",
+          "localizedDescription": "uiux小调整；安卓低版本登录修复与性能优化；安卓14+预测性返回（可关闭）；ios 换 xcode27 打包。\r\n\r\n### What's Changed\r\n\r\n* Android 单栏预测性返回与设备圆角（v0.10.1） by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/212\r\n* fix(android): 修复回答横滑误返回，让预览从起手侧露出 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/218\r\n* 增加可切换的信息流性能模式，并记录 Android 8.1 实测 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/223\r\n* 修复 Windows 本地 Release 包冷启动时的 Sentry 模块缺失 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/220\r\n* 修复 Android 8 平板冷启动后无法恢复登录的问题 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/221\r\n* 修复 Android 8 登录恢复，优化正文加载与信息流滚动 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/222\r\n* 固定「最近发布」顶栏并简化翻页控件 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/224\r\n* 统一自绘顶栏返回按钮，补齐文章和游客预览的返回入口 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/225\r\n* 调整回答详情顶栏显隐，增加滚动条越界压缩效果 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/226\r\n* 支持整张底部面板下拉关闭，优化弹出动效 by @huamurui in https://github.com/huamurui/zhihu-minus-minus/pull/227\r\n\r\n\r\n**Full Changelog**: https://github.com/huamurui/zhihu-minus-minus/compare/v0.10.0...v0.10.1"
+        }
+      ]
+    },
+    {
+      "name": "Opaline",
+      "bundleIdentifier": "com.verback.YTLite",
+      "developerName": "verback2308",
+      "subtitle": "2026-09-10 · verback2308",
+      "iconURL": "https://raw.githubusercontent.com/verback2308/Opaline/1.12.0/source/icon.png",
+      "localizedDescription": "**New**\n\n- Hold anywhere on the video to seek ([#116](https://github.com/verback2308/Opaline/issues/116)). Press and hold on the picture, then drag sideways. The seek bar follows your finger and the video jumps where you let go, so you no longer have to hit the thin bar at the bottom. The taps you already know still work: the sides seek, the middle pauses.\n- Search inside a channel ([#117](https://github.com/verback2308/Opaline/issues/117)). Channel pages have a magnifier now, and whatever you type there searches that channel only. YouTube serves no filters for this kind of search, so there are none in the app either.\n- Get a downloaded video out of the app ([#115](https://github.com/verback2308/Opaline/issues/115)). The menu on a downloaded video has a new \"Save to Files\" row that hands the file to the usual iOS share sheet, so it can go to Files, Photos, AirDrop or another app. It is named after the video, and only the video leaves: subtitles, comments and the saved page stay where they were.\n- Clear the whole search history at once ([#121](https://github.com/verback2308/Opaline/issues/121)). The last row under Recent searches wipes the list, and it asks first.\n\n**Fixes**\n\n- The mini player no longer sits on top of the tab bar ([#118](https://github.com/verback2308/Opaline/issues/118)). Tapping a tab behind the collapsed player switches to that tab instead of reopening the video.\n- Stereo no longer gets spatialized on AirPods ([#119](https://github.com/verback2308/Opaline/issues/119)). Ordinary two-channel sound was being turned into a fake surround field that moved when you turned your head. Video that really is multichannel still spatializes.\n- The \"...\" menu stops closing on its own ([#128](https://github.com/verback2308/Opaline/issues/128)). It was reacting to the device being tilted or put down, which made it look random when you held the phone in your hand.\n\n**Also**\n\n- If your device is older than Opaline supports, the README now points at [a downport for iOS 9](https://github.com/Joeviocoe/Opaline) by another developer, which runs on the iPad 2, iPad 3, iPad mini and iPhone 4S ([#125](https://github.com/verback2308/Opaline/issues/125)).",
+      "versions": [
+        {
+          "version": "1.12.0",
+          "buildNumber": "600",
+          "size": 6685919,
+          "sha256": "a254306109b09bcf4d3ba4de80592f7a89b3932e7484f41f570c4a81913141d1",
+          "minOSVersion": "12.0",
+          "date": "2026-09-10T02:02:27Z",
+          "downloadURL": "https://github.com/verback2308/Opaline/releases/download/1.12.0/Opaline_1.12.0.ipa",
+          "localizedDescription": "**New**\n\n- Hold anywhere on the video to seek ([#116](https://github.com/verback2308/Opaline/issues/116)). Press and hold on the picture, then drag sideways. The seek bar follows your finger and the video jumps where you let go, so you no longer have to hit the thin bar at the bottom. The taps you already know still work: the sides seek, the middle pauses.\n- Search inside a channel ([#117](https://github.com/verback2308/Opaline/issues/117)). Channel pages have a magnifier now, and whatever you type there searches that channel only. YouTube serves no filters for this kind of search, so there are none in the app either.\n- Get a downloaded video out of the app ([#115](https://github.com/verback2308/Opaline/issues/115)). The menu on a downloaded video has a new \"Save to Files\" row that hands the file to the usual iOS share sheet, so it can go to Files, Photos, AirDrop or another app. It is named after the video, and only the video leaves: subtitles, comments and the saved page stay where they were.\n- Clear the whole search history at once ([#121](https://github.com/verback2308/Opaline/issues/121)). The last row under Recent searches wipes the list, and it asks first.\n\n**Fixes**\n\n- The mini player no longer sits on top of the tab bar ([#118](https://github.com/verback2308/Opaline/issues/118)). Tapping a tab behind the collapsed player switches to that tab instead of reopening the video.\n- Stereo no longer gets spatialized on AirPods ([#119](https://github.com/verback2308/Opaline/issues/119)). Ordinary two-channel sound was being turned into a fake surround field that moved when you turned your head. Video that really is multichannel still spatializes.\n- The \"...\" menu stops closing on its own ([#128](https://github.com/verback2308/Opaline/issues/128)). It was reacting to the device being tilted or put down, which made it look random when you held the phone in your hand.\n\n**Also**\n\n- If your device is older than Opaline supports, the README now points at [a downport for iOS 9](https://github.com/Joeviocoe/Opaline) by another developer, which runs on the iPad 2, iPad 3, iPad mini and iPhone 4S ([#125](https://github.com/verback2308/Opaline/issues/125))."
+        }
+      ]
+    },
+    {
+      "name": "Bilimusic",
+      "bundleIdentifier": "com.example.bilimusic",
+      "developerName": "AprDeci",
+      "subtitle": "2026-12-10 · AprDeci",
+      "iconURL": "https://raw.githubusercontent.com/AprDeci/bili-music/v1.14.2/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+      "localizedDescription": "**bili-music v1.14.2**\r\n\r\n## 修复\r\n- windows搜索框焦点丢失,暂时通过一直显示清除按钮规避(https://github.com/flutter/flutter/issues/197193)\r\n- 分章节歌曲歌词跳转可能导致跳到下一曲\r\n\r\n## 调整\r\n\r\n- 安卓去除nativeapi.so,减小体积\r\n\r\n**Full Changelog**: https://github.com/AprDeci/bili-music/compare/v1.14.1...v1.14.2",
+      "versions": [
+        {
+          "version": "1.14.2",
+          "buildNumber": "1.14.2",
+          "size": 17405095,
+          "sha256": "bc33bdb9bfd1f239b75ed7a8e924623293128e83cc020e70b49471a49b3e9754",
+          "minOSVersion": "15.0",
+          "date": "2026-12-10T02:30:56Z",
+          "downloadURL": "https://github.com/AprDeci/bili-music/releases/download/v1.14.2/bili-music-v1.14.2.ipa",
+          "localizedDescription": "**bili-music v1.14.2**\r\n\r\n## 修复\r\n- windows搜索框焦点丢失,暂时通过一直显示清除按钮规避(https://github.com/flutter/flutter/issues/197193)\r\n- 分章节歌曲歌词跳转可能导致跳到下一曲\r\n\r\n## 调整\r\n\r\n- 安卓去除nativeapi.so,减小体积\r\n\r\n**Full Changelog**: https://github.com/AprDeci/bili-music/compare/v1.14.1...v1.14.2"
+        }
+      ]
+    },
+    {
+      "name": "虎扑 X（HupuX）",
+      "bundleIdentifier": "com.hupux.HupuX",
+      "developerName": "bidabrain",
+      "subtitle": "2026-11-03 · bidabrain",
+      "iconURL": "https://raw.githubusercontent.com/bidabrain/hupuX/v1.8.19/icon.png",
+      "localizedDescription": "https://github.com/bidabrain/hupuX/releases/tag/v1.8.19",
+      "versions": [
+        {
+          "version": "1.8.19",
+          "buildNumber": "32",
+          "size": 5064169,
+          "sha256": "ea7ede214ace2386a080cadb221ce20196f700b898b9cf99a53fb5da1af66aa3",
+          "minOSVersion": "26.5",
+          "date": "2026-11-03T01:44:16Z",
+          "downloadURL": "https://github.com/bidabrain/hupuX/releases/download/v1.8.19/HupuX-unsigned.ipa",
+          "localizedDescription": "https://github.com/bidabrain/hupuX/releases/tag/v1.8.19"
+        }
+      ]
+    },
+    {
+      "name": "JavDB",
+      "bundleIdentifier": "com.javdb6.com",
+      "developerName": "bdvajstudio",
+      "subtitle": "2026-12-10 · bdvajstudio",
+      "iconURL": "https://github.com/bdvajstudio.png",
+      "localizedDescription": "1. 影片分享卡片：影片詳情頁右上選單可生成影片卡片，多款模板可選，一鍵保存到相冊\r\n2. 短評卡片：各短評列表都能把短評生成卡片保存分享\r\n3. 清單詳情頁支援「批量移除」影片\r\n4. 近期瀏覽支援多選移除\r\n5. 磁鏈列表新增排序（日期、文件大小、文件數），會記住上次的選擇\r\n6. 找磁鏈結果選單新增「使用Pikpak打開」\r\n7. 影片標題後的「[翻譯]」回來了，可在「我的」設定裡選擇 Bing、Google 或百度翻譯；長按標題可整段選取\r\n8. 啟動公告可選「30 天內不再提醒」，首頁新增「公告」按鈕，更新提示中也能查看公告取得最新網址\r\n9. 關於頁顯示其他可用網址\r\n10. 看短評分頁內容優化\r\n11. 其他優化和BUG修復\r\n\r\n⚠️ Android 版系統要求： Android 10+\r\n⚠️ iOS 版系統要求: iOS 15+, 請使用如 [sideloadly](https://sideloadly.io/) 和 [altstore](https://altstore.io/)工具的側載安裝。",
+      "versions": [
+        {
+          "version": "1.9.44",
+          "buildNumber": "1.9.44",
+          "size": 14682731,
+          "sha256": "8634d5882aff97a8e5992d3f4b774dc10c4868adf80a66306669ff182a0844e8",
+          "minOSVersion": "15.0",
+          "date": "2026-12-10T01:11:41Z",
+          "downloadURL": "https://github.com/bdvajstudio/javdb/releases/download/v1.9.44/jdb_official_v1.9.44.21.ipa",
+          "localizedDescription": "1. 影片分享卡片：影片詳情頁右上選單可生成影片卡片，多款模板可選，一鍵保存到相冊\r\n2. 短評卡片：各短評列表都能把短評生成卡片保存分享\r\n3. 清單詳情頁支援「批量移除」影片\r\n4. 近期瀏覽支援多選移除\r\n5. 磁鏈列表新增排序（日期、文件大小、文件數），會記住上次的選擇\r\n6. 找磁鏈結果選單新增「使用Pikpak打開」\r\n7. 影片標題後的「[翻譯]」回來了，可在「我的」設定裡選擇 Bing、Google 或百度翻譯；長按標題可整段選取\r\n8. 啟動公告可選「30 天內不再提醒」，首頁新增「公告」按鈕，更新提示中也能查看公告取得最新網址\r\n9. 關於頁顯示其他可用網址\r\n10. 看短評分頁內容優化\r\n11. 其他優化和BUG修復\r\n\r\n⚠️ Android 版系統要求： Android 10+\r\n⚠️ iOS 版系統要求: iOS 15+, 請使用如 [sideloadly](https://sideloadly.io/) 和 [altstore](https://altstore.io/)工具的側載安裝。"
+        }
+      ]
+    },
+    {
+      "name": "One",
+      "bundleIdentifier": "com.ios151.one",
+      "developerName": "ios151",
+      "subtitle": "2026-12-10 · ios151",
+      "iconURL": "https://raw.githubusercontent.com/ios151/One-releases/v2.0.1-25/icon.png",
+      "localizedDescription": "## 2.0.1 (build 25)\n\n- 改进：去掉直播入口\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。",
+      "versions": [
+        {
+          "version": "2.0.1",
+          "buildNumber": "25",
+          "size": 1736669,
+          "sha256": "a536331f31be65f25dac5c559842678f0a40000446396fbfaf329eaee553a980",
+          "minOSVersion": "16.0",
+          "date": "2026-12-10T03:11:36Z",
+          "downloadURL": "https://github.com/ios151/One-releases/releases/download/v2.0.1-25/One-unsigned.ipa",
+          "localizedDescription": "## 2.0.1 (build 25)\n\n- 改进：去掉直播入口\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。"
+        }
+      ]
     }
   ],
   "news": []
