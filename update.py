@@ -174,6 +174,7 @@ def main():
     apps, failures = build(config, previous)
     if apps:
         feed = dict(name="IPA 更新站", identifier="io.github.bbnotcode.ipa-source",
+                    iconURL="https://avatars.githubusercontent.com/u/102341740?v=4",
                     subtitle="正式版 · 上游直链", website=HOME, tintColor="#2765C7",
                     description="每 6 小时检查上游发布。版本号和构建号来自 IPA 内的应用信息。",
                     apps=apps, news=[])

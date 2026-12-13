@@ -1,6 +1,7 @@
 {
   "name": "IPA 更新站",
   "identifier": "io.github.bbnotcode.ipa-source",
+  "iconURL": "https://avatars.githubusercontent.com/u/102341740?v=4",
   "subtitle": "正式版 · 上游直链",
   "website": "https://github.com/bbnotcode/ipa-source",
   "tintColor": "#2765C7",
