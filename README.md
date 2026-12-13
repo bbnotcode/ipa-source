@@ -16,7 +16,7 @@ https://raw.githubusercontent.com/bbnotcode/ipa-source/main/apps.json
 | INSAV | [ios151/Insav-releases](https://github.com/ios151/Insav-releases/releases/latest) |
 | TiebaPure | [infinityf4p/TiebaPure-iOS](https://github.com/infinityf4p/TiebaPure-iOS/releases/latest) |
 | 抖多 | [81199000/DouDuo](https://github.com/81199000/DouDuo/releases/latest) |
-| ReelFlow | [Ryderwe/ReelFlow-Flutter-Releases](https://github.com/Ryderwe/ReelFlow-Flutter-Releases/releases) |
+| ReelFlow | [Ryderwe/ReelFlow-Flutter-Releases](https://github.com/Ryderwe/ReelFlow-Flutter-Releases/releases/latest) |
 | 知乎-- | [huamurui/zhihu-minus-minus](https://github.com/huamurui/zhihu-minus-minus/releases/latest) |
 | Opaline | [verback2308/Opaline](https://github.com/verback2308/Opaline/releases/latest) |
 | Bilimusic | [AprDeci/bili-music](https://github.com/AprDeci/bili-music/releases/latest) |
@@ -24,7 +24,7 @@ https://raw.githubusercontent.com/bbnotcode/ipa-source/main/apps.json
 | JavDB | [bdvajstudio/javdb](https://github.com/bdvajstudio/javdb/releases/latest) |
 | One | [ios151/One-releases](https://github.com/ios151/One-releases/releases/latest) |
 
-ReelFlow 仅收录 1.x 分支中包名为 `app.reelflow.flutter.reelflow` 的正式版。
+ReelFlow 跟踪 Flutter 仓库中包名为 `com.reelflow.app` 的最新正式版。1.x 用户请先保留旧应用和数据，确认新版配置可用后再考虑移除旧版。
 
 ## 更新方式
 

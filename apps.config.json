@@ -40,8 +40,7 @@
   {
     "name": "ReelFlow",
     "repo": "Ryderwe/ReelFlow-Flutter-Releases",
-    "bundle": "app.reelflow.flutter.reelflow",
-    "tagPrefix": "v1."
+    "bundle": "com.reelflow.app"
   },
   {
     "name": "知乎--",
