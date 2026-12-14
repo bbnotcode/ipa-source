@@ -137,20 +137,20 @@
       "name": "ReelFlow",
       "bundleIdentifier": "com.reelflow.app",
       "developerName": "Ryderwe",
-      "subtitle": "2026-12-10 · Ryderwe",
+      "subtitle": "2026-12-13 · Ryderwe",
       "iconURL": "https://github.com/Ryderwe.png",
-      "localizedDescription": "### ✨ 新增功能\n- 底部导航栏支持长按 / 上拉手势快捷菜单，快速切换常用站点与媒体库\n- 搜索页新增 TMDB 片库浏览、多条件筛选与搜索\n- 新增网盘分享链接解析与推送播放\n- 新增 iOS / Android 悬浮画中画小窗播放\n- 支持本地猫源 ZIP 包导入与更新\n\n### 🛠 修复与优化\n- 优化字幕显示、HDR / 杜比视界播放、弹幕与画面流畅度\n- 优化界面布局、4K 海报加载、分季匹配与桌面端适配\n- 修复多端同步、Trakt 与检查更新问题",
+      "localizedDescription": "### ✨ 新增功能\r\n- 手机上可在首页下拉打开搜索，也可在设置中关闭此手势。\r\n- TMDB 搜索会在输入时显示建议，影片详情页可自动播放预告片。\r\n- 长剧集支持按集数分段跳转，切换线路时会自动定位到当前选项。\r\n- 新增花样弹幕，可自定义样式并通过云备份同步。\r\n- AI 设置新增对 OpenAI Responses 和 Google Gemini 的支持。\r\n\r\n### 🛠 修复与优化\r\n- 「继续观看」改用横版封面，可从 TMDB 或豆瓣补全图片。「继续观看」和观看历史仅在进度为 10%～90% 时直接续播，其余情况打开详情页。\r\n- 多站搜索响应更快，平板竖屏布局更紧凑，修复部分弹窗偏移和内容被裁切的问题。\r\n- 改善 Android 部分影片无声、字幕显示异常和默认语言选择不生效的问题。\r\n- 提高 DLNA 投屏在后台的稳定性，连接中断后可尝试续播。\r\n- 修复播放时控制栏不自动隐藏、跳过片尾按钮被遮挡和拖动进度后自动跳过片尾失效的问题。\r\n- 修复恢复云备份后 Trakt 未自动登录的问题。",
       "versions": [
         {
-          "version": "5.2.1",
-          "buildNumber": "261211",
-          "size": 64266421,
-          "sha256": "5d2057778f9cf1960fe6933558035fa6845eb7ff590814724f80b0e400d6477c",
+          "version": "5.2.2",
+          "buildNumber": "261213",
+          "size": 64368162,
+          "sha256": "95a5d0dab86037430babc81966b99867c17685428e0d5e80b725f3a5de3d3fc7",
           "minOSVersion": "16.0",
-          "date": "2026-12-10T16:41:14Z",
-          "downloadURL": "https://github.com/Ryderwe/ReelFlow-Flutter-Releases/releases/download/v5.2.1%2B261211/ReelFlow-v5.2.1%2B261211-ios-unsigned.ipa",
-          "localizedDescription": "### ✨ 新增功能\n- 底部导航栏支持长按 / 上拉手势快捷菜单，快速切换常用站点与媒体库\n- 搜索页新增 TMDB 片库浏览、多条件筛选与搜索\n- 新增网盘分享链接解析与推送播放\n- 新增 iOS / Android 悬浮画中画小窗播放\n- 支持本地猫源 ZIP 包导入与更新\n\n### 🛠 修复与优化\n- 优化字幕显示、HDR / 杜比视界播放、弹幕与画面流畅度\n- 优化界面布局、4K 海报加载、分季匹配与桌面端适配\n- 修复多端同步、Trakt 与检查更新问题",
-          "buildVersion": "261211"
+          "date": "2026-12-13T14:58:18Z",
+          "downloadURL": "https://github.com/Ryderwe/ReelFlow-Flutter-Releases/releases/download/v5.2.2%2B261213/ReelFlow-v5.2.2%2B261213-ios-unsigned.ipa",
+          "localizedDescription": "### ✨ 新增功能\r\n- 手机上可在首页下拉打开搜索，也可在设置中关闭此手势。\r\n- TMDB 搜索会在输入时显示建议，影片详情页可自动播放预告片。\r\n- 长剧集支持按集数分段跳转，切换线路时会自动定位到当前选项。\r\n- 新增花样弹幕，可自定义样式并通过云备份同步。\r\n- AI 设置新增对 OpenAI Responses 和 Google Gemini 的支持。\r\n\r\n### 🛠 修复与优化\r\n- 「继续观看」改用横版封面，可从 TMDB 或豆瓣补全图片。「继续观看」和观看历史仅在进度为 10%～90% 时直接续播，其余情况打开详情页。\r\n- 多站搜索响应更快，平板竖屏布局更紧凑，修复部分弹窗偏移和内容被裁切的问题。\r\n- 改善 Android 部分影片无声、字幕显示异常和默认语言选择不生效的问题。\r\n- 提高 DLNA 投屏在后台的稳定性，连接中断后可尝试续播。\r\n- 修复播放时控制栏不自动隐藏、跳过片尾按钮被遮挡和拖动进度后自动跳过片尾失效的问题。\r\n- 修复恢复云备份后 Trakt 未自动登录的问题。",
+          "buildVersion": "261213"
         }
       ]
     },
@@ -263,20 +263,20 @@
       "name": "One",
       "bundleIdentifier": "com.ios151.one",
       "developerName": "ios151",
-      "subtitle": "2026-12-10 · ios151",
-      "iconURL": "https://raw.githubusercontent.com/ios151/One-releases/v2.0.1-25/icon.png",
-      "localizedDescription": "## 2.0.1 (build 25)\n\n- 改进：去掉直播入口\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。",
+      "subtitle": "2026-12-13 · ios151",
+      "iconURL": "https://raw.githubusercontent.com/ios151/One-releases/v2.1.0-27/icon.png",
+      "localizedDescription": "## 2.1.0 (build 27)\n\n- 新增：首页新样式，背景跟着当天主图换色并虚化，主卡片改成毛玻璃；首页右上角「按日期查看」菜单里的「背景跟随主图」可以关掉\n- 改进：最低系统从 iOS 16 降到 iOS 15（iOS 15 上个别动画和排版会简化）\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。",
       "versions": [
         {
-          "version": "2.0.1",
-          "buildNumber": "25",
-          "size": 1736669,
-          "sha256": "a536331f31be65f25dac5c559842678f0a40000446396fbfaf329eaee553a980",
-          "minOSVersion": "16.0",
-          "date": "2026-12-10T03:11:36Z",
-          "downloadURL": "https://github.com/ios151/One-releases/releases/download/v2.0.1-25/One-unsigned.ipa",
-          "localizedDescription": "## 2.0.1 (build 25)\n\n- 改进：去掉直播入口\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。",
-          "buildVersion": "25"
+          "version": "2.1.0",
+          "buildNumber": "27",
+          "size": 1667902,
+          "sha256": "f4f728a7cae886dafd2e41a6f10d8a51d7b660d6d3a8c09a36a5095fc0711ce5",
+          "minOSVersion": "15.0",
+          "date": "2026-12-13T22:25:32Z",
+          "downloadURL": "https://github.com/ios151/One-releases/releases/download/v2.1.0-27/One-unsigned.ipa",
+          "localizedDescription": "## 2.1.0 (build 27)\n\n- 新增：首页新样式，背景跟着当天主图换色并虚化，主卡片改成毛玻璃；首页右上角「按日期查看」菜单里的「背景跟随主图」可以关掉\n- 改进：最低系统从 iOS 16 降到 iOS 15（iOS 15 上个别动画和排版会简化）\n\n安装包是未签名的，推荐用 LCSign（https://www.sign.lc）签名安装，也可以用自己的证书 / SideStore 等自签。",
+          "buildVersion": "27"
         }
       ]
     }
