@@ -32,6 +32,30 @@ class FeedTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 u.github_release(self.cfg, dict(self.stable, **change))
 
+    def test_prerelease_opt_in(self):
+        cfg = dict(self.cfg, includePrereleases=True)
+        beta = dict(self.stable, prerelease=True, published_at="2026-01-02T00:00:00Z")
+        newer = dict(beta, published_at="2026-01-03T00:00:00Z")
+        releases = [self.stable, dict(newer, draft=True), dict(newer, assets=[]), beta]
+        with patch.object(u.subprocess, "check_output", return_value=u.json.dumps(releases)), \
+                patch.object(u, "fetch", return_value=ipa()):
+            app = u.update(cfg, {})
+            self.assertEqual(app["versions"][0]["date"], beta["published_at"])
+            self.assertIn("预发布版", app["versions"][0]["localizedDescription"])
+        with self.assertRaises(ValueError):
+            u.github_release(cfg, dict(newer, draft=True))
+        with patch.object(u.subprocess, "check_output",
+                          side_effect=[u.json.dumps([beta] * 100),
+                                       u.json.dumps([dict(newer, prerelease=False)])]):
+            self.assertFalse(u.latest("demo/demo", include_prereleases=True)["prerelease"])
+
+    def test_paused_app_is_not_checked_or_published(self):
+        paused = dict(self.cfg, paused=True)
+        prior = dict(bundleIdentifier=self.cfg["bundle"])
+        with patch.object(u, "update") as update:
+            self.assertEqual(u.build([paused], [prior]), ([], []))
+            update.assert_not_called()
+
     def test_integrity(self):
         for data, release in [(ipa("wrong"), {}), (ipa(), {"digest": "sha256:bad"}),
                               (ipa(), {"size": 20}), (ipa(), {"version": "2.0"})]:

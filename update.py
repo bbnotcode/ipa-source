@@ -32,11 +32,11 @@ def fetch(url, limit=4 * 1024 * 1024):
     ])
 
 
-def latest(repo, prefix=None):
+def latest(repo, prefix=None, include_prereleases=False):
     for attempt in range(3):
         try:
-            if prefix:
-                return latest_matching(repo, prefix)
+            if prefix or include_prereleases:
+                return latest_matching(repo, prefix or "", include_prereleases)
             return json.loads(subprocess.check_output(
                 ["gh", "api", f"repos/{repo}/releases/latest"]))
         except subprocess.CalledProcessError:
@@ -45,25 +45,30 @@ def latest(repo, prefix=None):
             time.sleep(2 ** attempt)
 
 
-def latest_matching(repo, prefix):
-    """Find the newest stable iOS release on a parallel version line."""
+def latest_matching(repo, prefix, include_prereleases):
+    """Select by publication time, even if tags were created out of order."""
     page = 1
+    best = None
     while True:
         path = f"repos/{repo}/releases?per_page=100&page={page}"
         releases = json.loads(subprocess.check_output(["gh", "api", path]))
         for item in releases:
-            if (item["tag_name"].startswith(prefix) and not item["draft"]
-                    and not item["prerelease"] and any(
+            if (not item["draft"] and item["tag_name"].startswith(prefix)
+                    and (include_prereleases or not item["prerelease"]) and any(
                         a["state"] == "uploaded" and a["name"].lower().endswith(".ipa")
                         for a in item["assets"])):
-                return item
-        require(len(releases) == 100, f"release line {prefix} not found")
+                if best is None or item["published_at"] > best["published_at"]:
+                    best = item
+        if len(releases) < 100:
+            require(best is not None, f"no eligible IPA release for {repo} {prefix}")
+            return best
         page += 1
 
 
 def github_release(cfg, data):
     repo = cfg["repo"]
-    require(not data["draft"] and not data["prerelease"], "not a stable release")
+    require(not data["draft"] and (not data["prerelease"] or cfg.get("includePrereleases")),
+            "release excluded by policy")
     files = [asset for asset in data["assets"] if asset["state"] == "uploaded"
              and asset["name"].lower().endswith(".ipa")
              and re.fullmatch(cfg.get("asset", ".*"), asset["name"], re.I)]
@@ -73,7 +78,7 @@ def github_release(cfg, data):
     require(url.startswith(f"https://github.com/{repo}/releases/download/")
             and url.lower().endswith(".ipa"), "unexpected download location")
     return dict(url=url, date=data["published_at"], size=asset["size"],
-                digest=asset.get("digest"), tag=data["tag_name"],
+                digest=asset.get("digest"), tag=data["tag_name"], prerelease=data["prerelease"],
                 notes=(data.get("body") or "").strip()[:4000] or data["html_url"])
 
 
@@ -151,7 +156,8 @@ def update(cfg, old):
         release = av_release(fetch(AV).decode())
         author = "javrocket.top"
     else:
-        release = github_release(cfg, latest(cfg["repo"], cfg.get("tagPrefix")))
+        release = github_release(cfg, latest(cfg["repo"], cfg.get("tagPrefix"),
+                                             cfg.get("includePrereleases", False)))
         author = cfg["repo"].split("/")[0]
     last = old["versions"][0] if old else {}
     stamp = release["date"]
@@ -165,6 +171,8 @@ def update(cfg, old):
     else:
         version = inspect_ipa(fetch(release["url"], MAX_IPA), cfg, release)
         image = icon(cfg, release, old)
+    if release.get("prerelease"):
+        release["notes"] = "【预发布版】\n" + release["notes"]
     version.update(date=stamp, downloadURL=release["url"], localizedDescription=release["notes"])
     name = cfg["name"]
     return dict(name=name, bundleIdentifier=cfg["bundle"], developerName=author,
@@ -177,6 +185,9 @@ def build(config, previous):
     old = {a["bundleIdentifier"]: a for a in previous}
     apps, failures = [], []
     for cfg in config:
+        if cfg.get("paused"):
+            print(cfg["name"], "paused", flush=True)
+            continue
         before = old.get(cfg["bundle"], {})
         try:
             app = update(cfg, before)
@@ -202,7 +213,7 @@ def main():
     if apps:
         feed = dict(name="IPA 更新站", identifier="io.github.bbnotcode.ipa-source",
                     iconURL="https://avatars.githubusercontent.com/u/102341740?v=4",
-                    subtitle="正式版 · 上游直链", website=HOME, tintColor="#2765C7",
+                    subtitle="自动检查 · 上游直链", website=HOME, tintColor="#2765C7",
                     description="每 6 小时检查上游发布。版本号和构建号来自 IPA 内的应用信息。",
                     apps=apps, news=[])
         temporary = FEED.with_suffix(".tmp")

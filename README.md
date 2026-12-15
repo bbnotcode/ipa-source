@@ -10,10 +10,10 @@ https://raw.githubusercontent.com/bbnotcode/ipa-source/main/apps.json
 
 | App | 上游发布渠道 |
 | --- | --- |
-| HentaiPark | [twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park/releases/latest) |
+| HentaiPark | [twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park/releases)（含预发布版） |
 | PiliPlus | [bggRGjQaUbCoE/PiliPlus](https://github.com/bggRGjQaUbCoE/PiliPlus/releases/latest) |
 | AvPlay | [AvPlay 下载页](https://javrocket.top/) |
-| INSAV | [ios151/Insav-releases](https://github.com/ios151/Insav-releases/releases/latest) |
+| INSAV | 暂停检查，原下载地址失效，暂不列入订阅 |
 | TiebaPure | [infinityf4p/TiebaPure-iOS](https://github.com/infinityf4p/TiebaPure-iOS/releases/latest) |
 | 抖多 | [81199000/DouDuo](https://github.com/81199000/DouDuo/releases/latest) |
 | ReelFlow | [Ryderwe/ReelFlow-Flutter-Releases](https://github.com/Ryderwe/ReelFlow-Flutter-Releases/releases/latest) |
@@ -30,7 +30,9 @@ ReelFlow 跟踪 Flutter 仓库中包名为 `com.reelflow.app` 的最新正式版
 
 GitHub Actions 计划在北京时间每天 05:23、11:23、17:23、23:23 检查上游，实际运行时间受队列影响。也可以在 [Actions](https://github.com/bbnotcode/ipa-source/actions/workflows/refresh.yml) 里选择 **Run workflow** 手动检查。设备端何时刷新、安装由使用者决定。
 
-脚本只跟踪正式发布。发现新包时读取 IPA 主应用的 Info.plist，校验包名并记录版本、构建号、最低系统版本和 SHA-256。GitHub 提供文件摘要时会一并核对。版本说明取自发布说明，缺失时提供上游链接。索引保留每个 App 的最新一版，所有 IPA 下载链接均指向上游。仓库不托管安装包。
+默认跟踪正式版。HentaiPark 开启了 `includePrereleases`，按发布时间选择带有 IPA 的最新正式版或预发布版，预发布版会在更新说明中标出。设置 `paused: true` 的应用保留在配置中，暂停请求上游并从订阅列表隐藏。恢复时需先确认发布地址有效，再移除暂停标记。
+
+发现新包时读取 IPA 主应用的 Info.plist，校验包名并记录版本、构建号、最低系统版本和 SHA-256。GitHub 提供文件摘要时会一并核对。版本说明取自发布说明，缺失时提供上游链接。索引保留每个 App 的最新一版，所有 IPA 下载链接均指向上游。仓库不托管安装包。
 
 One 按安装页的规则读取订阅源中 `com.ios151.one` 的首个版本。新安装包的大小、SHA-256、包名、版本号和构建号须与订阅信息一致。
 
