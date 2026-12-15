@@ -10,33 +10,41 @@ https://raw.githubusercontent.com/bbnotcode/ipa-source/main/apps.json
 
 | App | 上游发布渠道 |
 | --- | --- |
-| HentaiPark | [twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park/releases)（含预发布版） |
-| PiliPlus | [bggRGjQaUbCoE/PiliPlus](https://github.com/bggRGjQaUbCoE/PiliPlus/releases/latest) |
+| HentaiPark | [twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park/releases) |
+| PiliPlus | [bggRGjQaUbCoE/PiliPlus](https://github.com/bggRGjQaUbCoE/PiliPlus/releases) |
 | AvPlay | [AvPlay 下载页](https://javrocket.top/) |
 | INSAV | 暂停检查，原下载地址失效，暂不列入订阅 |
-| TiebaPure | [infinityf4p/TiebaPure-iOS](https://github.com/infinityf4p/TiebaPure-iOS/releases/latest) |
-| 抖多 | [81199000/DouDuo](https://github.com/81199000/DouDuo/releases/latest) |
-| ReelFlow | [Ryderwe/ReelFlow-Flutter-Releases](https://github.com/Ryderwe/ReelFlow-Flutter-Releases/releases/latest) |
-| 知乎-- | [huamurui/zhihu-minus-minus](https://github.com/huamurui/zhihu-minus-minus/releases/latest) |
-| Opaline | [verback2308/Opaline](https://github.com/verback2308/Opaline/releases/latest) |
-| Bilimusic | [AprDeci/bili-music](https://github.com/AprDeci/bili-music/releases/latest) |
-| 虎扑 X（HupuX） | [bidabrain/hupuX](https://github.com/bidabrain/hupuX/releases/latest) |
-| JavDB | [bdvajstudio/javdb](https://github.com/bdvajstudio/javdb/releases/latest) |
+| TiebaPure | [infinityf4p/TiebaPure-iOS](https://github.com/infinityf4p/TiebaPure-iOS/releases) |
+| 抖多 | [81199000/DouDuo](https://github.com/81199000/DouDuo/releases) |
+| ReelFlow | [Ryderwe/ReelFlow-Flutter-Releases](https://github.com/Ryderwe/ReelFlow-Flutter-Releases/releases) |
+| 知乎-- | [huamurui/zhihu-minus-minus](https://github.com/huamurui/zhihu-minus-minus/releases) |
+| Opaline | [verback2308/Opaline](https://github.com/verback2308/Opaline/releases) |
+| Bilimusic | [AprDeci/bili-music](https://github.com/AprDeci/bili-music/releases) |
+| 虎扑 X（HupuX） | [bidabrain/hupuX](https://github.com/bidabrain/hupuX/releases) |
+| JavDB | [bdvajstudio/javdb](https://github.com/bdvajstudio/javdb/releases) |
 | One | [One 安装页](https://yu9191.pages.dev/) · [订阅源](https://yu9191.pages.dev/altsource.json) |
 
-ReelFlow 跟踪 Flutter 仓库中包名为 `com.reelflow.app` 的最新正式版。1.x 用户请先保留旧应用和数据，确认新版配置可用后再考虑移除旧版。
+ReelFlow 跟踪 Flutter 仓库中包名为 `com.reelflow.app` 的最新版本。1.x 用户请先保留旧应用和数据，确认新版配置可用后再考虑移除旧版。
 
 ## 更新方式
 
 GitHub Actions 计划在北京时间每天 05:23、11:23、17:23、23:23 检查上游，实际运行时间受队列影响。也可以在 [Actions](https://github.com/bbnotcode/ipa-source/actions/workflows/refresh.yml) 里选择 **Run workflow** 手动检查。设备端何时刷新、安装由使用者决定。
 
-默认跟踪正式版。HentaiPark 开启了 `includePrereleases`，按发布时间选择带有 IPA 的最新正式版或预发布版，预发布版会在更新说明中标出。设置 `paused: true` 的应用保留在配置中，暂停请求上游并从订阅列表隐藏。恢复时需先确认发布地址有效，再移除暂停标记。
+所有 GitHub 项目默认按发布时间选择带有匹配 IPA 的最新正式版或预发布版，跳过草稿。单个项目可设置 `"includePrereleases": false` 仅跟踪正式版。One 和 AvPlay 跟踪各自发布页提供的当前版本，也接受预发布版。识别到的预发布版会在更新说明中标出。
+
+设置 `paused: true` 的应用保留在配置中，暂停请求上游并从订阅列表隐藏。恢复时需先确认发布地址有效，再移除暂停标记。
 
 发现新包时读取 IPA 主应用的 Info.plist，校验包名并记录版本、构建号、最低系统版本和 SHA-256。GitHub 提供文件摘要时会一并核对。版本说明取自发布说明，缺失时提供上游链接。索引保留每个 App 的最新一版，所有 IPA 下载链接均指向上游。仓库不托管安装包。
 
 One 按安装页的规则读取订阅源中 `com.ios151.one` 的首个版本。新安装包的大小、SHA-256、包名、版本号和构建号须与订阅信息一致。
 
-单个项目请求失败、出现多个候选 IPA 或包名变化时，保留该项目上一次成功记录，继续处理其他项目。工作流会标记失败，便于查看日志。上游文件完整性检查无法替代应用安全审查。
+单个项目请求失败、出现多个候选 IPA 或包名变化时，保留该项目上一次成功记录，继续处理其他项目。上游文件完整性检查无法替代应用安全审查。
+
+## 失败提醒
+
+同一应用在恢复前，每种上游错误只触发一次工作流失败。后续仍会重试，相同错误仅在日志中提示。其他应用出错或出现新原因时照常报错。成功检查一次后清除该应用的记录，下次再出错会重新提醒。暂停或移除应用也会清除记录。测试、脚本执行和发布流程自身的故障仍会导致任务失败。
+
+工作流将未恢复的应用包名和错误摘要值保存在 `.refresh-failures.json`，与索引一起提交。文件不保存原始报错或下载链接。本地直接运行 `python3 update.py` 时仍报告所有失败，不会消耗线上提醒。
 
 ## 添加项目
 

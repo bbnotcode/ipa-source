@@ -1,6 +1,7 @@
 import contextlib
 import io
 import plistlib
+import tempfile
 import unittest
 import zipfile
 from unittest.mock import patch
@@ -26,14 +27,14 @@ class FeedTests(unittest.TestCase):
 
     def test_release_selection(self):
         self.assertEqual(u.github_release(self.cfg, self.stable)["url"], self.url)
-        for change in (dict(prerelease=True), dict(draft=True), dict(assets=[]),
+        for change in (dict(draft=True), dict(assets=[]),
                        dict(assets=[self.asset] * 2),
                        dict(assets=[dict(self.asset, browser_download_url="https://other/a.ipa")])):
             with self.assertRaises(ValueError):
                 u.github_release(self.cfg, dict(self.stable, **change))
 
-    def test_prerelease_opt_in(self):
-        cfg = dict(self.cfg, includePrereleases=True)
+    def test_prerelease_by_default(self):
+        cfg = self.cfg
         beta = dict(self.stable, prerelease=True, published_at="2026-01-02T00:00:00Z")
         newer = dict(beta, published_at="2026-01-03T00:00:00Z")
         releases = [self.stable, dict(newer, draft=True), dict(newer, assets=[]), beta]
@@ -44,6 +45,8 @@ class FeedTests(unittest.TestCase):
             self.assertIn("预发布版", app["versions"][0]["localizedDescription"])
         with self.assertRaises(ValueError):
             u.github_release(cfg, dict(newer, draft=True))
+        with self.assertRaises(ValueError):
+            u.github_release(dict(cfg, includePrereleases=False), beta)
         with patch.object(u.subprocess, "check_output",
                           side_effect=[u.json.dumps([beta] * 100),
                                        u.json.dumps([dict(newer, prerelease=False)])]):
@@ -53,8 +56,51 @@ class FeedTests(unittest.TestCase):
         paused = dict(self.cfg, paused=True)
         prior = dict(bundleIdentifier=self.cfg["bundle"])
         with patch.object(u, "update") as update:
-            self.assertEqual(u.build([paused], [prior]), ([], []))
+            self.assertEqual(u.build([paused], [prior]), ([], {}))
             update.assert_not_called()
+
+    def test_alerts_persist_until_each_app_recovers(self):
+        with tempfile.TemporaryDirectory() as directory, contextlib.redirect_stdout(io.StringIO()):
+            path = u.Path(directory) / "state.json"
+            def report(**errors):
+                return u.record_failures(path, errors)
+            self.assertEqual(report(a="404"), ["a"])
+            first = path.read_bytes()
+            self.assertNotIn(b'"404"', first)
+            self.assertEqual(report(a="404"), [])
+            self.assertEqual(path.read_bytes(), first)
+            self.assertEqual(report(a="404", b="404"), ["b"])
+            self.assertEqual(report(a="500", b="404"), ["a"])
+            self.assertEqual(report(a="404", b="404"), [])
+            self.assertEqual(report(b="404"), [])
+            self.assertEqual(report(a="404", b="404"), ["a"])
+            self.assertEqual(report(), [])
+            self.assertEqual(u.json.loads(path.read_text()), {})
+
+    def test_failure_categories(self):
+        def reason(tool, message, code=1):
+            error = u.subprocess.CalledProcessError(code, [tool, "url"], stderr=message)
+            return u.error_reason(error)
+        self.assertEqual(reason("gh", b"gh: Not Found (HTTP 404)"), "gh metadata HTTP 404")
+        self.assertEqual(reason("curl", b"curl: (22) The requested URL returned error: 503", 22),
+                         "curl metadata HTTP 503")
+        self.assertEqual(reason("curl", b"timeout after 100 ms", 28),
+                         reason("curl", b"timeout after 200 ms", 28))
+
+    def test_refresh_exit_status_and_last_good_feed(self):
+        with tempfile.TemporaryDirectory() as directory, \
+                patch.object(u, "FEED", u.Path(directory) / "apps.json"), \
+                patch.object(u, "CONFIG", u.Path(directory) / "config.json"), \
+                contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
+            state = u.FEED.parent / "state.json"
+            (state.parent / "config.json").write_text(u.json.dumps([self.cfg]))
+            old = dict(bundleIdentifier=self.cfg["bundle"], versions=[dict(version="1", buildNumber="3")])
+            u.FEED.write_text(u.json.dumps(dict(apps=[old])))
+            errors = [ValueError("mismatch"), ValueError("mismatch"), ValueError("wrong ID"),
+                      ValueError("wrong ID"), old, ValueError("wrong ID")]
+            with patch.object(u, "update", side_effect=errors):
+                self.assertEqual([u.main(state) for _ in errors], [1, 0, 1, 0, 0, 1])
+            self.assertEqual(u.json.loads(u.FEED.read_text())["apps"][0]["versions"][0]["version"], "1")
 
     def test_integrity(self):
         for data, release in [(ipa("wrong"), {}), (ipa(), {"digest": "sha256:bad"}),
@@ -87,7 +133,7 @@ class FeedTests(unittest.TestCase):
             apps, failures = u.build([cfg], [])
             self.assertFalse(failures)
             self.assertEqual(apps[0]["versions"][0]["buildVersion"], "42")
-            self.assertEqual(u.build([cfg], apps), (apps, []))
+            self.assertEqual(u.build([cfg], apps), (apps, {}))
             self.assertEqual(fetch.call_count, 3)
         for field, value in [("downloadURL", "https://example.org/a.ipa"),
                              ("sha256", "bad"), ("size", 0)]:
@@ -97,7 +143,10 @@ class FeedTests(unittest.TestCase):
                         downloadURL=u.ONE + "releases/1.1-43/One-unsigned.ipa"), \
                 patch.object(u, "fetch", side_effect=[u.json.dumps(source).encode(), blob]), \
                 contextlib.redirect_stderr(io.StringIO()):
-            self.assertEqual(u.build([cfg], apps), (apps, ["Demo"]))
+            self.assertEqual(u.build([cfg], apps), (apps, {cfg["bundle"]: "ValueError: website build mismatch"}))
+        with patch.dict(item, version="1.2-beta.1",
+                        downloadURL=u.ONE + "releases/1.2-beta.1-42/One-unsigned.ipa"):
+            self.assertTrue(u.one_release(cfg, source)["prerelease"])
         source["apps"].append(source["apps"][1])
         with self.assertRaises(ValueError):
             u.one_release(cfg, source)
@@ -106,6 +155,7 @@ class FeedTests(unittest.TestCase):
         page = ('当前版本: 1.1<br>更新时间: 2026-12-01 '
                 '<a href="https://dl.javrocket.top/v1.1/AvPlay-1.1.ipa">iOS</a>')
         self.assertEqual(u.av_release(page)["version"], "1.1")
+        self.assertTrue(u.av_release(page.replace("1.1", "1.2-rc1"))["prerelease"])
         with self.assertRaises(ValueError):
             u.av_release(page.replace("dl.javrocket.top", "other.example"))
 
@@ -116,7 +166,7 @@ class FeedTests(unittest.TestCase):
         with patch.object(u, "update", side_effect=[ValueError("wrong IPA"), new]), \
                 contextlib.redirect_stderr(io.StringIO()):
             apps, failures = u.build([self.cfg, other], [old])
-        self.assertEqual(failures, ["Demo"])
+        self.assertEqual(failures, {self.cfg["bundle"]: "ValueError: wrong IPA"})
         self.assertEqual([a["bundleIdentifier"] for a in apps], [self.cfg["bundle"], "second"])
         for app, build in zip(apps, ["1.2", "3"]):
             version = app["versions"][0]
@@ -130,6 +180,7 @@ class FeedTests(unittest.TestCase):
                     dict(self.stable, tag_name="v1.1.0+10"),
                     dict(self.stable, tag_name="v1.0.2+6")]
         with patch.object(u.subprocess, "check_output", return_value=u.json.dumps(releases)):
-            self.assertEqual(u.latest("demo/demo", "v1.")["tag_name"], "v1.1.0+10")
+            self.assertEqual(u.latest("demo/demo", "v1.", False)["tag_name"], "v1.1.0+10")
+            self.assertEqual(u.latest("demo/demo", "v1.")["tag_name"], "v1.2.0")
             with self.assertRaises(ValueError):
                 u.latest("demo/demo", "v2.")

@@ -23,6 +23,9 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Read the previous run's committed alert state even for queued runs.
+          ref: main
       - name: Run offline tests
         run: python3 -m unittest -v
       - name: Check upstream releases
@@ -30,20 +33,18 @@ jobs:
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 update.py
-      - name: Publish verified entries
+        run: python3 update.py --alert-state .refresh-failures.json
+      - name: Publish verified entries and save alert state
         run: |
-          if test -f apps.json; then
-            git add -- apps.json
-            if ! git diff --cached --quiet; then
-              git config user.name 'github-actions[bot]'
-              git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-              git commit -m 'Refresh verified IPA versions' -- apps.json
-              git push origin HEAD:main
-            fi
+          git add -- apps.json .refresh-failures.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Refresh verified IPA versions and alert state' -- apps.json .refresh-failures.json
+            git push origin HEAD:main
           fi
       - name: Report upstream failures
         if: steps.refresh.outcome == 'failure'
         run: |
-          echo "::error::At least one update failed. See the upstream check above."
+          echo "::error::New upstream failure or refresh error. See the upstream check above."
           exit 1
