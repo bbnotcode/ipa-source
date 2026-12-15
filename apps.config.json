@@ -84,10 +84,7 @@
   },
   {
     "name": "One",
-    "repo": "ios151/One-releases",
-    "bundle": "com.ios151.one",
-    "icons": [
-      "icon.png"
-    ]
+    "provider": "one",
+    "bundle": "com.ios151.one"
   }
 ]

@@ -50,6 +50,34 @@ class FeedTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 u.update(self.cfg, dict(versions=[dict(date="2027-01-01")]))
 
+    def test_one_feed_and_cache(self):
+        cfg = dict(self.cfg, provider="one")
+        blob = ipa()
+        item = dict(version="1.1", buildVersion="42", size=len(blob),
+                    sha256=u.hashlib.sha256(blob).hexdigest(), date="2026-12-15T07:47:13Z",
+                    downloadURL=u.ONE + "releases/1.1-42/One-unsigned.ipa")
+        source = dict(apps=[dict(bundleIdentifier="other"),
+                            dict(bundleIdentifier=cfg["bundle"], versions=[item, {}])])
+        data = u.json.dumps(source).encode()
+        with patch.object(u, "fetch", side_effect=[data, blob, data]) as fetch:
+            apps, failures = u.build([cfg], [])
+            self.assertFalse(failures)
+            self.assertEqual(apps[0]["versions"][0]["buildVersion"], "42")
+            self.assertEqual(u.build([cfg], apps), (apps, []))
+            self.assertEqual(fetch.call_count, 3)
+        for field, value in [("downloadURL", "https://example.org/a.ipa"),
+                             ("sha256", "bad"), ("size", 0)]:
+            with patch.dict(item, {field: value}), self.assertRaises(ValueError):
+                u.one_release(cfg, source)
+        with patch.dict(item, buildVersion="43",
+                        downloadURL=u.ONE + "releases/1.1-43/One-unsigned.ipa"), \
+                patch.object(u, "fetch", side_effect=[u.json.dumps(source).encode(), blob]), \
+                contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(u.build([cfg], apps), (apps, ["Demo"]))
+        source["apps"].append(source["apps"][1])
+        with self.assertRaises(ValueError):
+            u.one_release(cfg, source)
+
     def test_avplay(self):
         page = ('当前版本: 1.1<br>更新时间: 2026-12-01 '
                 '<a href="https://dl.javrocket.top/v1.1/AvPlay-1.1.ipa">iOS</a>')

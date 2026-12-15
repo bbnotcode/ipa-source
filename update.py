@@ -15,6 +15,7 @@ from urllib.parse import quote
 FEED = Path("apps.json")
 HOME = "https://github.com/bbnotcode/ipa-source"
 AV = "https://javrocket.top/"
+ONE = "https://yu9191.pages.dev/"
 MAX_IPA = 300 * 1024 * 1024
 
 
@@ -86,6 +87,23 @@ def av_release(page):
     return dict(url=url, date=f"{date}T00:00:00Z", notes=AV, version=version[1])
 
 
+def one_release(cfg, source):
+    matches = [a for a in source["apps"] if a["bundleIdentifier"] == cfg["bundle"]]
+    require(len(matches) == 1, "expected exactly one One app")
+    # The installation page uses the first entry as the current release.
+    item = matches[0]["versions"][0]
+    version, build = item["version"], str(item["buildVersion"])
+    require(re.fullmatch(r"[0-9]+(?:\.[0-9]+)*", version) and build.isascii()
+            and build.isdigit(), "unexpected One version or build")
+    url = f"{ONE}releases/{version}-{build}/One-unsigned.ipa"
+    require(item["downloadURL"] == url, "unexpected One download URL")
+    require(re.fullmatch(r"[0-9a-f]{64}", item["sha256"]), "invalid One SHA-256")
+    require(0 < item["size"] <= MAX_IPA, "invalid One IPA size")
+    return dict(url=url, date=item["date"], version=version, build=build,
+                size=item["size"], digest="sha256:" + item["sha256"],
+                notes=(item.get("localizedDescription") or "").strip()[:4000] or ONE)
+
+
 def inspect_ipa(blob, cfg, release):
     if "size" in release:
         require(len(blob) == release["size"], "file size mismatch")
@@ -102,6 +120,7 @@ def inspect_ipa(blob, cfg, release):
     build = str(info["CFBundleVersion"])
     require(version.strip() and build.strip(), "missing version")
     require(release.get("version", version) == version, "website version mismatch")
+    require(release.get("build", build) == build, "website build mismatch")
     result = dict(version=version, buildNumber=build, size=len(blob), sha256=sha)
     if info.get("MinimumOSVersion"):
         result["minOSVersion"] = str(info["MinimumOSVersion"])
@@ -109,6 +128,8 @@ def inspect_ipa(blob, cfg, release):
 
 
 def icon(cfg, release, old):
+    if cfg.get("provider") == "one":
+        return ONE + "icon.png"
     if cfg.get("provider") == "avplay":
         return AV + "art/app_icon.png"
     repo = cfg["repo"]
@@ -123,7 +144,10 @@ def icon(cfg, release, old):
 
 
 def update(cfg, old):
-    if cfg.get("provider") == "avplay":
+    if cfg.get("provider") == "one":
+        release = one_release(cfg, json.loads(fetch(ONE + "altsource.json")))
+        author = "ios151"
+    elif cfg.get("provider") == "avplay":
         release = av_release(fetch(AV).decode())
         author = "javrocket.top"
     else:

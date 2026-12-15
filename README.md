@@ -22,7 +22,7 @@ https://raw.githubusercontent.com/bbnotcode/ipa-source/main/apps.json
 | Bilimusic | [AprDeci/bili-music](https://github.com/AprDeci/bili-music/releases/latest) |
 | 虎扑 X（HupuX） | [bidabrain/hupuX](https://github.com/bidabrain/hupuX/releases/latest) |
 | JavDB | [bdvajstudio/javdb](https://github.com/bdvajstudio/javdb/releases/latest) |
-| One | [ios151/One-releases](https://github.com/ios151/One-releases/releases/latest) |
+| One | [One 安装页](https://yu9191.pages.dev/) · [订阅源](https://yu9191.pages.dev/altsource.json) |
 
 ReelFlow 跟踪 Flutter 仓库中包名为 `com.reelflow.app` 的最新正式版。1.x 用户请先保留旧应用和数据，确认新版配置可用后再考虑移除旧版。
 
@@ -31,6 +31,8 @@ ReelFlow 跟踪 Flutter 仓库中包名为 `com.reelflow.app` 的最新正式版
 GitHub Actions 计划在北京时间每天 05:23、11:23、17:23、23:23 检查上游，实际运行时间受队列影响。也可以在 [Actions](https://github.com/bbnotcode/ipa-source/actions/workflows/refresh.yml) 里选择 **Run workflow** 手动检查。设备端何时刷新、安装由使用者决定。
 
 脚本只跟踪正式发布。发现新包时读取 IPA 主应用的 Info.plist，校验包名并记录版本、构建号、最低系统版本和 SHA-256。GitHub 提供文件摘要时会一并核对。版本说明取自发布说明，缺失时提供上游链接。索引保留每个 App 的最新一版，所有 IPA 下载链接均指向上游。仓库不托管安装包。
+
+One 按安装页的规则读取订阅源中 `com.ios151.one` 的首个版本。新安装包的大小、SHA-256、包名、版本号和构建号须与订阅信息一致。
 
 单个项目请求失败、出现多个候选 IPA 或包名变化时，保留该项目上一次成功记录，继续处理其他项目。工作流会标记失败，便于查看日志。上游文件完整性检查无法替代应用安全审查。
 
