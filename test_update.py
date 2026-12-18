@@ -139,8 +139,8 @@ class FeedTests(unittest.TestCase):
                              ("sha256", "bad"), ("size", 0)]:
             with patch.dict(item, {field: value}), self.assertRaises(ValueError):
                 u.one_release(cfg, source)
-        with patch.dict(item, buildVersion="43",
-                        downloadURL=u.ONE + "releases/1.1-43/One-unsigned.ipa"), \
+        # A fixed download URL must not bypass a changed build number.
+        with patch.dict(item, buildVersion="43"), \
                 patch.object(u, "fetch", side_effect=[u.json.dumps(source).encode(), blob]), \
                 contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(u.build([cfg], apps), (apps, {cfg["bundle"]: "ValueError: website build mismatch"}))
@@ -150,6 +150,26 @@ class FeedTests(unittest.TestCase):
         source["apps"].append(source["apps"][1])
         with self.assertRaises(ValueError):
             u.one_release(cfg, source)
+
+    def test_one_moved_download(self):
+        cfg = dict(self.cfg, provider="one")
+        blob = ipa()
+        item = dict(version="1.1", buildVersion="42", size=len(blob),
+                    sha256=u.hashlib.sha256(blob).hexdigest(), date="2026-12-15T07:47:13Z")
+        source = dict(apps=[dict(bundleIdentifier=cfg["bundle"], versions=[item])])
+        for link in ("latest/One.ipa", "/files/42/ios/app.ipa", u.ONE + "v2/mobile/renamed.IPA"):
+            item["downloadURL"] = link
+            with patch.object(u, "fetch", side_effect=[u.json.dumps(source).encode(), blob]) as fetch:
+                app = u.update(cfg, {})
+                expected = link if link.startswith("https:") else u.ONE + link.lstrip("/")
+                self.assertEqual(app["versions"][0]["downloadURL"], expected)
+                fetch.assert_called_with(expected, u.MAX_IPA)
+        for link in ("http://yu9191.pages.dev/a.ipa", "//example.org/a.ipa",
+                     "https://yu9191.pages.dev@other.example/a.ipa", "other.zip",
+                     "https://yu9191.pages.dev.example/a.ipa", "a.ipa#fragment"):
+            item["downloadURL"] = link
+            with self.assertRaises(ValueError):
+                u.one_release(cfg, source)
 
     def test_avplay(self):
         page = ('当前版本: 1.1<br>更新时间: 2026-12-01 '

@@ -12,7 +12,7 @@ import time
 import zipfile
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import quote, urlsplit
+from urllib.parse import quote, urljoin, urlsplit
 
 FEED = Path("apps.json")
 CONFIG = Path("apps.config.json")
@@ -130,8 +130,12 @@ def one_release(cfg, source):
     version, build = item["version"], str(item["buildVersion"])
     require(re.fullmatch(SITE_VERSION, version, re.I) and build.isascii()
             and build.isdigit(), "unexpected One version or build")
-    url = f"{ONE}releases/{version}-{build}/One-unsigned.ipa"
-    require(item["downloadURL"] == url, "unexpected One download URL")
+    # Allow the publisher to reorganize files without trusting a different host.
+    url = urljoin(ONE, item["downloadURL"])
+    parsed = urlsplit(url)
+    require(parsed.scheme == "https" and parsed.netloc == urlsplit(ONE).netloc
+            and parsed.path.lower().endswith(".ipa") and not parsed.fragment
+            and not re.search(r"[\s\\{}\[\]]", url), "unexpected One download URL")
     require(re.fullmatch(r"[0-9a-f]{64}", item["sha256"]), "invalid One SHA-256")
     require(0 < item["size"] <= MAX_IPA, "invalid One IPA size")
     return dict(url=url, date=item["date"], version=version, build=build,
@@ -197,6 +201,8 @@ def update(cfg, old):
     dt.datetime.fromisoformat(stamp.replace("Z", "+00:00"))
     require(stamp >= last.get("date", ""), "upstream date moved backwards")
     if (last.get("downloadURL") == release["url"] and last.get("date") == stamp
+            and release.get("version", last.get("version")) == last.get("version")
+            and release.get("build", last.get("buildNumber")) == last.get("buildNumber")
             and last.get("sha256") and release.get("size", last["size"]) == last["size"]
             and (not release.get("digest") or release["digest"] == "sha256:" + last["sha256"])):
         version = last.copy()
