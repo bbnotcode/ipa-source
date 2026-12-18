@@ -10,8 +10,9 @@ import subprocess
 import sys
 import time
 import zipfile
+from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 FEED = Path("apps.json")
 CONFIG = Path("apps.config.json")
@@ -87,15 +88,38 @@ def github_release(cfg, data):
                 notes=(data.get("body") or "").strip()[:4000] or data["html_url"])
 
 
+class AvLinks(HTMLParser):
+    def __init__(self, version):
+        super().__init__()
+        self.filename = f"AvPlay-{version}.ipa"
+        self.urls = set()
+
+    def handle_starttag(self, tag, attrs):
+        href = dict(attrs).get("href")
+        if tag != "a" or not href:
+            return
+        parsed = urlsplit(href)
+        if (parsed.scheme == "https" and parsed.netloc == "dl.javrocket.top"
+                and parsed.path.rsplit("/", 1)[-1] == self.filename):
+            self.urls.add(href)
+
+
 def av_release(page):
     day = re.search(r"更新时间\s*[:：]\s*([0-9-]+)", page)
     version = re.search(rf"当前版本\s*[:：]\s*({SITE_VERSION})(?=[\s<]|$)", page, re.I)
     require(day and version, "AvPlay metadata missing")
     date = dt.date.fromisoformat(day[1])
-    url = f"https://dl.javrocket.top/v{version[1]}/AvPlay-{version[1]}.ipa"
-    require(url in re.findall(r"""href=["']([^"']+)["']""", page), "AvPlay link changed")
-    return dict(url=url, date=f"{date}T00:00:00Z", notes=AV, version=version[1],
-                prerelease=bool(re.search("[a-z]", version[1], re.I)))
+    links = AvLinks(version[1])
+    links.feed(page)
+    links.close()
+    require(len(links.urls) == 1, "expected one AvPlay iOS link for the current version")
+    url = links.urls.pop()
+    release = dict(url=url, date=f"{date}T00:00:00Z", notes=AV, version=version[1],
+                   prerelease=bool(re.search("[a-z]", version[1], re.I)))
+    build = re.search(rf"/v{re.escape(version[1])}/([0-9]+)/[^/]+$", urlsplit(url).path)
+    if build:
+        release["build"] = build[1]
+    return release
 
 
 def one_release(cfg, source):

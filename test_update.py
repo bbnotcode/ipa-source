@@ -159,6 +159,26 @@ class FeedTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             u.av_release(page.replace("dl.javrocket.top", "other.example"))
 
+    def test_avplay_build_directory(self):
+        url = "https://dl.javrocket.top/v2.3.3/2030303/AvPlay-2.3.3.ipa"
+        page = ('当前版本: 2.3.3<br />更新时间: 2026-12-16</p>'
+                f'<a href="{url[:-3]}apk">Android</a>'
+                f'<a href="{url.replace("2.3.3", "2.3.2")}">Old</a>'
+                f'iOS: <a href="{url}">点击下载</a>')
+        release = u.av_release(page)
+        self.assertEqual(release["url"], url)
+        self.assertEqual(release["build"], "2030303")
+        with self.assertRaisesRegex(ValueError, "build mismatch"):
+            u.inspect_ipa(ipa(), self.cfg, dict(version="1.1", build=release["build"]))
+        for other in ("http://dl.javrocket.top", "https://dl.javrocket.top.example",
+                      "https://dl.javrocket.top@other.example"):
+            with self.assertRaises(ValueError):
+                u.av_release(page.replace("https://dl.javrocket.top", other))
+        with self.assertRaises(ValueError):
+            u.av_release(page + f'<a href="{url.replace("2030303", "2030304")}">2</a>')
+        moved = page.replace("2030303/", "ios/files/")
+        self.assertIn("ios/files/", u.av_release(moved)["url"])
+
     def test_failure_isolation(self):
         old = dict(bundleIdentifier=self.cfg["bundle"], versions=[dict(version="1", buildNumber="1.2")])
         other = dict(name="Second", bundle="second")
