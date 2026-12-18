@@ -95,20 +95,20 @@
       "name": "抖多",
       "bundleIdentifier": "me.rrmm.douduo",
       "developerName": "81199000",
-      "subtitle": "2026-12-16 · 81199000",
-      "iconURL": "https://raw.githubusercontent.com/81199000/DouDuo/v3.0.4/DouDuo/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
-      "localizedDescription": "# DouDuo 3.0.4\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 新功能\n- 概念模式：「更多」里加「锁横屏」，竖屏时点一下转成横屏并锁住；横屏右下角常驻解锁按钮，解锁后跟系统自动横竖屏\n- 概念模式：导航胶囊中间三格可自定义（设置 → 导航胶囊图标），推荐和更多固定；默认改为 搜索 / 信息 / 我的，直播挪进「更多」\n- 搜索：点搜索时按正在看的视频猜一个词，灰字显示在搜索框里，直接点搜索就搜它，也可以自己输入；评论区不再显示相关搜索\n- 概念模式：横屏收起导航胶囊时，播放进度画到灵动岛一圈\n- 设置：新增「省电帧率」开关，划视频的收尾动画最多 60 帧，省电少发热\n\n## 优化\n- 播放：当前视频也走边下边播，下载跟着播放进度走，不再一口气拉满整条\n- 播放：当前视频缓冲快见底时，预加载的下一条先让路，长视频播几秒就卡的情况更少\n- 播放：弹幕降到 60 帧、文字图改后台预画；画面没放大时视频直接上屏，更省电\n- 启动：读剪贴板分享链接挪到后台，打开时不再卡一秒\n- 储存空间：缓存上限默认 1GB，超了先清网页缓存，再清已下好的视频\n\n## 修复\n- 我的：切换账号后，作品和喜欢按新账号重新拉取\n- 点灵动岛回顶时，不再跳到还没起播的黑视频\n- 概念模式：横屏时弹幕键自动避开灵动岛\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
+      "subtitle": "2026-12-18 · 81199000",
+      "iconURL": "https://raw.githubusercontent.com/81199000/DouDuo/v3.0.5/DouDuo/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
+      "localizedDescription": "# DouDuo 3.0.5\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 优化\n- 启动：打开 App 拿到第一条能播的视频就开始播，不再等一整批推荐凑齐\n- 转发：刷视频时不再提前加载分享网页，点发送时才加载，更省流量和电量\n\n## 修复\n- 黑边填充：3.0.4 里横屏视频上下变回纯黑，现在恢复成画面模糊填充\n- 网页：切换页面时偶尔把上一页的加载状态当成新页面，导致页面迟迟不显示\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
       "versions": [
         {
-          "version": "3.0.4",
-          "buildNumber": "156",
-          "size": 22993980,
-          "sha256": "0bdc2bcd6bbe5640d99b14a583b05b47475579d022a3850d87ee8ec71d9c43cc",
+          "version": "3.0.5",
+          "buildNumber": "157",
+          "size": 22991448,
+          "sha256": "99bb78392263fadea3a0c8c339ddb0242d33f1ef03306d389e62bfd60eec2376",
           "minOSVersion": "26.0",
-          "date": "2026-12-16T05:03:28Z",
-          "downloadURL": "https://github.com/81199000/DouDuo/releases/download/v3.0.4/DouDuo-3.0.4-unsigned.ipa",
-          "localizedDescription": "# DouDuo 3.0.4\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 新功能\n- 概念模式：「更多」里加「锁横屏」，竖屏时点一下转成横屏并锁住；横屏右下角常驻解锁按钮，解锁后跟系统自动横竖屏\n- 概念模式：导航胶囊中间三格可自定义（设置 → 导航胶囊图标），推荐和更多固定；默认改为 搜索 / 信息 / 我的，直播挪进「更多」\n- 搜索：点搜索时按正在看的视频猜一个词，灰字显示在搜索框里，直接点搜索就搜它，也可以自己输入；评论区不再显示相关搜索\n- 概念模式：横屏收起导航胶囊时，播放进度画到灵动岛一圈\n- 设置：新增「省电帧率」开关，划视频的收尾动画最多 60 帧，省电少发热\n\n## 优化\n- 播放：当前视频也走边下边播，下载跟着播放进度走，不再一口气拉满整条\n- 播放：当前视频缓冲快见底时，预加载的下一条先让路，长视频播几秒就卡的情况更少\n- 播放：弹幕降到 60 帧、文字图改后台预画；画面没放大时视频直接上屏，更省电\n- 启动：读剪贴板分享链接挪到后台，打开时不再卡一秒\n- 储存空间：缓存上限默认 1GB，超了先清网页缓存，再清已下好的视频\n\n## 修复\n- 我的：切换账号后，作品和喜欢按新账号重新拉取\n- 点灵动岛回顶时，不再跳到还没起播的黑视频\n- 概念模式：横屏时弹幕键自动避开灵动岛\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
-          "buildVersion": "156"
+          "date": "2026-12-18T07:54:37Z",
+          "downloadURL": "https://github.com/81199000/DouDuo/releases/download/v3.0.5/DouDuo-3.0.5-unsigned.ipa",
+          "localizedDescription": "# DouDuo 3.0.5\n\n包为**未签名 IPA**，需要自行签名安装。\n\n## 优化\n- 启动：打开 App 拿到第一条能播的视频就开始播，不再等一整批推荐凑齐\n- 转发：刷视频时不再提前加载分享网页，点发送时才加载，更省流量和电量\n\n## 修复\n- 黑边填充：3.0.4 里横屏视频上下变回纯黑，现在恢复成画面模糊填充\n- 网页：切换页面时偶尔把上一页的加载状态当成新页面，导致页面迟迟不显示\n\n## 关注不走失\n项目在 GitHub [81199000/DouDuo](https://github.com/81199000/DouDuo)，点个 Star、关注 @81199000，避免走失。作者抖音 [抖音 · 無為（抖音号 102071606）](https://www.douyin.com/user/MS4wLjABAAAAngpQC5c8sepqe-05JX9zV8agpTy34e9rOeLOLUGIWZQ)。官网 [oneduo.app](https://oneduo.app) 是长期固定入口。",
+          "buildVersion": "157"
         }
       ]
     },
@@ -116,20 +116,20 @@
       "name": "ReelFlow",
       "bundleIdentifier": "com.reelflow.app",
       "developerName": "Ryderwe",
-      "subtitle": "2026-12-13 · Ryderwe",
+      "subtitle": "2026-12-18 · Ryderwe",
       "iconURL": "https://github.com/Ryderwe.png",
-      "localizedDescription": "### ✨ 新增功能\r\n- 手机上可在首页下拉打开搜索，也可在设置中关闭此手势。\r\n- TMDB 搜索会在输入时显示建议，影片详情页可自动播放预告片。\r\n- 长剧集支持按集数分段跳转，切换线路时会自动定位到当前选项。\r\n- 新增花样弹幕，可自定义样式并通过云备份同步。\r\n- AI 设置新增对 OpenAI Responses 和 Google Gemini 的支持。\r\n\r\n### 🛠 修复与优化\r\n- 「继续观看」改用横版封面，可从 TMDB 或豆瓣补全图片。「继续观看」和观看历史仅在进度为 10%～90% 时直接续播，其余情况打开详情页。\r\n- 多站搜索响应更快，平板竖屏布局更紧凑，修复部分弹窗偏移和内容被裁切的问题。\r\n- 改善 Android 部分影片无声、字幕显示异常和默认语言选择不生效的问题。\r\n- 提高 DLNA 投屏在后台的稳定性，连接中断后可尝试续播。\r\n- 修复播放时控制栏不自动隐藏、跳过片尾按钮被遮挡和拖动进度后自动跳过片尾失效的问题。\r\n- 修复恢复云备份后 Trakt 未自动登录的问题。",
+      "localizedDescription": "### ✨ 新增功能\r\n- 支持导入 Python 源与 Android TVBox 订阅源，并在配置中心统一管理。\r\n- 新增短剧模式，支持竖屏沉浸式连续刷剧体验。\r\n- 播放器新增进度条拖动预览功能，拖动进度条可实时预览画面。\r\n- 首页头图支持预告片自动播放，并优化预告片播放控制体验。\r\n- 新增应用内公告展示与交流群入口。\r\n\r\n### 🛠 修复与优化\r\n- 调整订阅启用规则：猫源与 TVBox 每次可启用一个。\r\n- 修复 Android 端部分视频播放时画面右侧出现绿边的问题。\r\n- 修复 Python 源内置弹幕不显示或匹配失败的问题。\r\n- 修复切换线路与分集时自动定位导致页面意外上下滚动的问题。\r\n\r\ntg 群：[https://t.me/reelflowNotify](https://t.me/reelflowNotify)\r\nqq群：点击链接加入群聊【ReelFlow】：[https://qm.qq.com/q/Kco6IhMusM](https://qm.qq.com/q/Kco6IhMusM)",
       "versions": [
         {
-          "version": "5.2.2",
-          "buildNumber": "261213",
-          "size": 64368162,
-          "sha256": "95a5d0dab86037430babc81966b99867c17685428e0d5e80b725f3a5de3d3fc7",
+          "version": "5.2.3",
+          "buildNumber": "261218",
+          "size": 79680285,
+          "sha256": "5476b8092d98261363ec5ff1e89dff3fb1e183f1d57087e149bcd472ebdb9488",
           "minOSVersion": "16.0",
-          "date": "2026-12-13T14:58:18Z",
-          "downloadURL": "https://github.com/Ryderwe/ReelFlow-Flutter-Releases/releases/download/v5.2.2%2B261213/ReelFlow-v5.2.2%2B261213-ios-unsigned.ipa",
-          "localizedDescription": "### ✨ 新增功能\r\n- 手机上可在首页下拉打开搜索，也可在设置中关闭此手势。\r\n- TMDB 搜索会在输入时显示建议，影片详情页可自动播放预告片。\r\n- 长剧集支持按集数分段跳转，切换线路时会自动定位到当前选项。\r\n- 新增花样弹幕，可自定义样式并通过云备份同步。\r\n- AI 设置新增对 OpenAI Responses 和 Google Gemini 的支持。\r\n\r\n### 🛠 修复与优化\r\n- 「继续观看」改用横版封面，可从 TMDB 或豆瓣补全图片。「继续观看」和观看历史仅在进度为 10%～90% 时直接续播，其余情况打开详情页。\r\n- 多站搜索响应更快，平板竖屏布局更紧凑，修复部分弹窗偏移和内容被裁切的问题。\r\n- 改善 Android 部分影片无声、字幕显示异常和默认语言选择不生效的问题。\r\n- 提高 DLNA 投屏在后台的稳定性，连接中断后可尝试续播。\r\n- 修复播放时控制栏不自动隐藏、跳过片尾按钮被遮挡和拖动进度后自动跳过片尾失效的问题。\r\n- 修复恢复云备份后 Trakt 未自动登录的问题。",
-          "buildVersion": "261213"
+          "date": "2026-12-18T05:59:11Z",
+          "downloadURL": "https://github.com/Ryderwe/ReelFlow-Flutter-Releases/releases/download/v5.2.3%2B261218/ReelFlow-v5.2.3%2B261218-ios-unsigned.ipa",
+          "localizedDescription": "### ✨ 新增功能\r\n- 支持导入 Python 源与 Android TVBox 订阅源，并在配置中心统一管理。\r\n- 新增短剧模式，支持竖屏沉浸式连续刷剧体验。\r\n- 播放器新增进度条拖动预览功能，拖动进度条可实时预览画面。\r\n- 首页头图支持预告片自动播放，并优化预告片播放控制体验。\r\n- 新增应用内公告展示与交流群入口。\r\n\r\n### 🛠 修复与优化\r\n- 调整订阅启用规则：猫源与 TVBox 每次可启用一个。\r\n- 修复 Android 端部分视频播放时画面右侧出现绿边的问题。\r\n- 修复 Python 源内置弹幕不显示或匹配失败的问题。\r\n- 修复切换线路与分集时自动定位导致页面意外上下滚动的问题。\r\n\r\ntg 群：[https://t.me/reelflowNotify](https://t.me/reelflowNotify)\r\nqq群：点击链接加入群聊【ReelFlow】：[https://qm.qq.com/q/Kco6IhMusM](https://qm.qq.com/q/Kco6IhMusM)",
+          "buildVersion": "261218"
         }
       ]
     },
