@@ -53,20 +53,20 @@
       "name": "AvPlay",
       "bundleIdentifier": "com.javdb.avplay2",
       "developerName": "javrocket.top",
-      "subtitle": "2026-12-16 · javrocket.top",
+      "subtitle": "2026-12-19 · javrocket.top",
       "iconURL": "https://javrocket.top/art/app_icon.png",
       "localizedDescription": "https://javrocket.top/",
       "versions": [
         {
-          "version": "2.3.3",
-          "buildNumber": "2030303",
-          "size": 23481585,
-          "sha256": "0f51d1df00dd02ac4c44030976ea16fe88d08f0bc854019b65f79fecc9733785",
+          "version": "2.3.4",
+          "buildNumber": "2030401",
+          "size": 23481705,
+          "sha256": "6382726a0aac68724bec46ed1ed83950dea54b44a204a15e7057c57c6697b1e5",
           "minOSVersion": "15.3",
-          "date": "2026-12-16T00:00:00Z",
-          "downloadURL": "https://dl.javrocket.top/v2.3.3/2030303/AvPlay-2.3.3.ipa",
+          "date": "2026-12-19T00:00:00Z",
+          "downloadURL": "https://dl.javrocket.top/v2.3.4/AvPlay-2.3.4.ipa",
           "localizedDescription": "https://javrocket.top/",
-          "buildVersion": "2030303"
+          "buildVersion": "2030401"
         }
       ]
     },
@@ -179,20 +179,20 @@
       "name": "Bilimusic",
       "bundleIdentifier": "com.example.bilimusic",
       "developerName": "AprDeci",
-      "subtitle": "2026-12-13 · AprDeci",
-      "iconURL": "https://raw.githubusercontent.com/AprDeci/bili-music/v1.14.3/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
-      "localizedDescription": "**bili-music v1.14.3**\r\n\r\n## 修复\r\n\r\n- ios端前台无法连续播放",
+      "subtitle": "2026-12-18 · AprDeci",
+      "iconURL": "https://raw.githubusercontent.com/AprDeci/bili-music/v1.15.0/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+      "localizedDescription": "**bili-music v1.15.0**\r\n\r\n## 新增\r\n\r\n- 新增播放器风格切换,移动端新增两种,桌面端新增一种\r\n- 修改移动端横屏播放样式\r\n- Linux 版支持应用内更新，涵盖 AppImage、DEB、RPM 和 Arch 格式\r\n- 新增 CNB 更新源\r\n\r\n## 优化\r\n\r\n- 优化首页热榜卡片展示\r\n- 添加横竖屏切换按钮\r\n- 更新说明支持 Markdown 渲染\r\n\r\n\r\n\r\n<img width=\"2334\" height=\"2100\" alt=\"bili-music-player-styles\" src=\"https://github.com/user-attachments/assets/988dff51-b0db-4a97-a29a-8e0f27dca150\" />",
       "versions": [
         {
-          "version": "1.14.3",
-          "buildNumber": "1.14.3",
-          "size": 17405335,
-          "sha256": "b564af3ff1aed7336b41e4ac128f6c2cdba73507cc323ff8c77965563a315127",
+          "version": "1.15.0",
+          "buildNumber": "1.15.0",
+          "size": 19293727,
+          "sha256": "b4fabf781b386b88bedec3f19ee9bda0eb31f38fe4aef10dade2b58f5bc0991c",
           "minOSVersion": "15.0",
-          "date": "2026-12-13T04:59:29Z",
-          "downloadURL": "https://github.com/AprDeci/bili-music/releases/download/v1.14.3/bili-music-v1.14.3.ipa",
-          "localizedDescription": "**bili-music v1.14.3**\r\n\r\n## 修复\r\n\r\n- ios端前台无法连续播放",
-          "buildVersion": "1.14.3"
+          "date": "2026-12-18T15:33:36Z",
+          "downloadURL": "https://github.com/AprDeci/bili-music/releases/download/v1.15.0/bili-music-v1.15.0.ipa",
+          "localizedDescription": "**bili-music v1.15.0**\r\n\r\n## 新增\r\n\r\n- 新增播放器风格切换,移动端新增两种,桌面端新增一种\r\n- 修改移动端横屏播放样式\r\n- Linux 版支持应用内更新，涵盖 AppImage、DEB、RPM 和 Arch 格式\r\n- 新增 CNB 更新源\r\n\r\n## 优化\r\n\r\n- 优化首页热榜卡片展示\r\n- 添加横竖屏切换按钮\r\n- 更新说明支持 Markdown 渲染\r\n\r\n\r\n\r\n<img width=\"2334\" height=\"2100\" alt=\"bili-music-player-styles\" src=\"https://github.com/user-attachments/assets/988dff51-b0db-4a97-a29a-8e0f27dca150\" />",
+          "buildVersion": "1.15.0"
         }
       ]
     },
