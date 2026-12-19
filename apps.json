@@ -116,20 +116,20 @@
       "name": "ReelFlow",
       "bundleIdentifier": "com.reelflow.app",
       "developerName": "Ryderwe",
-      "subtitle": "2026-12-18 · Ryderwe",
+      "subtitle": "2026-12-19 · Ryderwe",
       "iconURL": "https://github.com/Ryderwe.png",
-      "localizedDescription": "### ✨ 新增功能\r\n- 支持导入 Python 源与 Android TVBox 订阅源，并在配置中心统一管理。\r\n- 新增短剧模式，支持竖屏沉浸式连续刷剧体验。\r\n- 播放器新增进度条拖动预览功能，拖动进度条可实时预览画面。\r\n- 首页头图支持预告片自动播放，并优化预告片播放控制体验。\r\n- 新增应用内公告展示与交流群入口。\r\n\r\n### 🛠 修复与优化\r\n- 调整订阅启用规则：猫源与 TVBox 每次可启用一个。\r\n- 修复 Android 端部分视频播放时画面右侧出现绿边的问题。\r\n- 修复 Python 源内置弹幕不显示或匹配失败的问题。\r\n- 修复切换线路与分集时自动定位导致页面意外上下滚动的问题。\r\n\r\ntg 群：[https://t.me/reelflowNotify](https://t.me/reelflowNotify)\r\nqq群：点击链接加入群聊【ReelFlow】：[https://qm.qq.com/q/Kco6IhMusM](https://qm.qq.com/q/Kco6IhMusM)",
+      "localizedDescription": "### ✨ 新增功能\r\n- 播放器新增视频信息条（可在播放设置中开关），顶部实时显示分辨率、码率、帧率、编码、动态范围及当前网络状态图标。\r\n- 订阅管理支持按在线订阅开启后台自动更新，并新增站点全开、全关与筛选后批量切换功能。\r\n- 搜索支持自定义站点匹配排序，并记忆 TMDB 搜索模式选择。\r\n- 短剧模式支持按剧集记忆开启状态；继续观看遇到原源不可用时支持配置自动回退策略。\r\n- 播放登录失效时支持在提示中直接前往配置中心处理。\r\n\r\n### 🛠 修复与优化\r\n- 优化多站搜索进度展示与并发性能、跨源分集标题匹配、首页推荐与海报加载以及预告片播放回退体验。\r\n- 优化网盘推送解析与 Android 播放缓冲策略，减少卡顿；云备份压缩移至后台执行，操作更流畅。\r\n- 优化猫源下载稳定性（代理失败时自动回退直连），并限制非 Android 端导入普通 HTTP 源。\r\n- 改进订阅互斥规则，切换订阅类别时自动停止未启用的后台运行环境。\r\n- 修复 Windows 应用内更新安装器启动及配置中心备份文件下载保存问题，优化 TV 端文本导航与恢复弹窗体验。\r\n- 深度优化了安卓 TV 模式的播放和性能体验",
       "versions": [
         {
-          "version": "5.2.3",
-          "buildNumber": "261218",
-          "size": 79680285,
-          "sha256": "5476b8092d98261363ec5ff1e89dff3fb1e183f1d57087e149bcd472ebdb9488",
+          "version": "5.2.4",
+          "buildNumber": "261219",
+          "size": 79765756,
+          "sha256": "43a286426d4844c85af2c1b2aefb3a1cd66fc630ac58462cbfc67946ce67ddfc",
           "minOSVersion": "16.0",
-          "date": "2026-12-18T05:59:11Z",
-          "downloadURL": "https://github.com/Ryderwe/ReelFlow-Flutter-Releases/releases/download/v5.2.3%2B261218/ReelFlow-v5.2.3%2B261218-ios-unsigned.ipa",
-          "localizedDescription": "### ✨ 新增功能\r\n- 支持导入 Python 源与 Android TVBox 订阅源，并在配置中心统一管理。\r\n- 新增短剧模式，支持竖屏沉浸式连续刷剧体验。\r\n- 播放器新增进度条拖动预览功能，拖动进度条可实时预览画面。\r\n- 首页头图支持预告片自动播放，并优化预告片播放控制体验。\r\n- 新增应用内公告展示与交流群入口。\r\n\r\n### 🛠 修复与优化\r\n- 调整订阅启用规则：猫源与 TVBox 每次可启用一个。\r\n- 修复 Android 端部分视频播放时画面右侧出现绿边的问题。\r\n- 修复 Python 源内置弹幕不显示或匹配失败的问题。\r\n- 修复切换线路与分集时自动定位导致页面意外上下滚动的问题。\r\n\r\ntg 群：[https://t.me/reelflowNotify](https://t.me/reelflowNotify)\r\nqq群：点击链接加入群聊【ReelFlow】：[https://qm.qq.com/q/Kco6IhMusM](https://qm.qq.com/q/Kco6IhMusM)",
-          "buildVersion": "261218"
+          "date": "2026-12-19T13:10:18Z",
+          "downloadURL": "https://github.com/Ryderwe/ReelFlow-Flutter-Releases/releases/download/v5.2.4%2B261219/ReelFlow-v5.2.4%2B261219-ios-unsigned.ipa",
+          "localizedDescription": "### ✨ 新增功能\r\n- 播放器新增视频信息条（可在播放设置中开关），顶部实时显示分辨率、码率、帧率、编码、动态范围及当前网络状态图标。\r\n- 订阅管理支持按在线订阅开启后台自动更新，并新增站点全开、全关与筛选后批量切换功能。\r\n- 搜索支持自定义站点匹配排序，并记忆 TMDB 搜索模式选择。\r\n- 短剧模式支持按剧集记忆开启状态；继续观看遇到原源不可用时支持配置自动回退策略。\r\n- 播放登录失效时支持在提示中直接前往配置中心处理。\r\n\r\n### 🛠 修复与优化\r\n- 优化多站搜索进度展示与并发性能、跨源分集标题匹配、首页推荐与海报加载以及预告片播放回退体验。\r\n- 优化网盘推送解析与 Android 播放缓冲策略，减少卡顿；云备份压缩移至后台执行，操作更流畅。\r\n- 优化猫源下载稳定性（代理失败时自动回退直连），并限制非 Android 端导入普通 HTTP 源。\r\n- 改进订阅互斥规则，切换订阅类别时自动停止未启用的后台运行环境。\r\n- 修复 Windows 应用内更新安装器启动及配置中心备份文件下载保存问题，优化 TV 端文本导航与恢复弹窗体验。\r\n- 深度优化了安卓 TV 模式的播放和性能体验",
+          "buildVersion": "261219"
         }
       ]
     },
