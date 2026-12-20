@@ -179,20 +179,20 @@
       "name": "Bilimusic",
       "bundleIdentifier": "com.example.bilimusic",
       "developerName": "AprDeci",
-      "subtitle": "2026-12-18 · AprDeci",
-      "iconURL": "https://raw.githubusercontent.com/AprDeci/bili-music/v1.15.0/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
-      "localizedDescription": "**bili-music v1.15.0**\r\n\r\n## 新增\r\n\r\n- 新增播放器风格切换,移动端新增两种,桌面端新增一种\r\n- 修改移动端横屏播放样式\r\n- Linux 版支持应用内更新，涵盖 AppImage、DEB、RPM 和 Arch 格式\r\n- 新增 CNB 更新源\r\n\r\n## 优化\r\n\r\n- 优化首页热榜卡片展示\r\n- 添加横竖屏切换按钮\r\n- 更新说明支持 Markdown 渲染\r\n\r\n\r\n\r\n<img width=\"2334\" height=\"2100\" alt=\"bili-music-player-styles\" src=\"https://github.com/user-attachments/assets/988dff51-b0db-4a97-a29a-8e0f27dca150\" />",
+      "subtitle": "2026-12-20 · AprDeci",
+      "iconURL": "https://raw.githubusercontent.com/AprDeci/bili-music/v1.16.0/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+      "localizedDescription": "**bili-music v1.16.0**\r\n\r\n\r\n## 新增 \r\n\r\n- 根据AI字幕自动调整歌词偏移\r\n\r\n## 优化 \r\n\r\n- 优化歌曲信息识别与补全速度 \r\n- windows和linux端字体",
       "versions": [
         {
-          "version": "1.15.0",
-          "buildNumber": "1.15.0",
-          "size": 19293727,
-          "sha256": "b4fabf781b386b88bedec3f19ee9bda0eb31f38fe4aef10dade2b58f5bc0991c",
+          "version": "1.16.0",
+          "buildNumber": "1.16.0",
+          "size": 19429283,
+          "sha256": "29fc935f8a9e546714a04bd5703f09717d1dc0924df3036b64b862f118c7b1c2",
           "minOSVersion": "15.0",
-          "date": "2026-12-18T15:33:36Z",
-          "downloadURL": "https://github.com/AprDeci/bili-music/releases/download/v1.15.0/bili-music-v1.15.0.ipa",
-          "localizedDescription": "**bili-music v1.15.0**\r\n\r\n## 新增\r\n\r\n- 新增播放器风格切换,移动端新增两种,桌面端新增一种\r\n- 修改移动端横屏播放样式\r\n- Linux 版支持应用内更新，涵盖 AppImage、DEB、RPM 和 Arch 格式\r\n- 新增 CNB 更新源\r\n\r\n## 优化\r\n\r\n- 优化首页热榜卡片展示\r\n- 添加横竖屏切换按钮\r\n- 更新说明支持 Markdown 渲染\r\n\r\n\r\n\r\n<img width=\"2334\" height=\"2100\" alt=\"bili-music-player-styles\" src=\"https://github.com/user-attachments/assets/988dff51-b0db-4a97-a29a-8e0f27dca150\" />",
-          "buildVersion": "1.15.0"
+          "date": "2026-12-20T13:00:23Z",
+          "downloadURL": "https://github.com/AprDeci/bili-music/releases/download/v1.16.0/bili-music-v1.16.0.ipa",
+          "localizedDescription": "**bili-music v1.16.0**\r\n\r\n\r\n## 新增 \r\n\r\n- 根据AI字幕自动调整歌词偏移\r\n\r\n## 优化 \r\n\r\n- 优化歌曲信息识别与补全速度 \r\n- windows和linux端字体",
+          "buildVersion": "1.16.0"
         }
       ]
     },
