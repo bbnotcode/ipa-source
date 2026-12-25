@@ -179,20 +179,20 @@
       "name": "Bilimusic",
       "bundleIdentifier": "com.example.bilimusic",
       "developerName": "AprDeci",
-      "subtitle": "2026-12-20 · AprDeci",
-      "iconURL": "https://raw.githubusercontent.com/AprDeci/bili-music/v1.16.0/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
-      "localizedDescription": "**bili-music v1.16.0**\r\n\r\n\r\n## 新增 \r\n\r\n- 根据AI字幕自动调整歌词偏移\r\n\r\n## 优化 \r\n\r\n- 优化歌曲信息识别与补全速度 \r\n- windows和linux端字体",
+      "subtitle": "2026-12-25 · AprDeci",
+      "iconURL": "https://raw.githubusercontent.com/AprDeci/bili-music/v1.17.0/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+      "localizedDescription": "**bili-music v1.17.0**\r\n\r\n## 新增\r\n\r\n- iOS 和 Android 支持通知栏,锁屏歌词\r\n- 收藏夹支持歌曲排序，和移除重复歌曲\r\n- UP主界面新增播放全部按钮(播放最新的90个投稿)\r\n\r\n## 优化\r\n\r\n- 优化 UP 主页面样式\r\n- 优化UP主投稿列表点击播放默认添加最新90首投稿到播放队列\r\n- 减小 Android 安装包体积\r\n\r\n## 修复\r\n\r\n- 修复macOS应用内更新无法启动\r\n- 修复 macOS 触控板双指滚动列表的问题",
       "versions": [
         {
-          "version": "1.16.0",
-          "buildNumber": "1.16.0",
-          "size": 19429283,
-          "sha256": "29fc935f8a9e546714a04bd5703f09717d1dc0924df3036b64b862f118c7b1c2",
+          "version": "1.17.0",
+          "buildNumber": "1.17.0",
+          "size": 18915379,
+          "sha256": "3ebfb602d17098cfb30a133301f376efc988c2002bd339babe6e0d350d7387f2",
           "minOSVersion": "15.0",
-          "date": "2026-12-20T13:00:23Z",
-          "downloadURL": "https://github.com/AprDeci/bili-music/releases/download/v1.16.0/bili-music-v1.16.0.ipa",
-          "localizedDescription": "**bili-music v1.16.0**\r\n\r\n\r\n## 新增 \r\n\r\n- 根据AI字幕自动调整歌词偏移\r\n\r\n## 优化 \r\n\r\n- 优化歌曲信息识别与补全速度 \r\n- windows和linux端字体",
-          "buildVersion": "1.16.0"
+          "date": "2026-12-25T00:22:28Z",
+          "downloadURL": "https://github.com/AprDeci/bili-music/releases/download/v1.17.0/bili-music-v1.17.0.ipa",
+          "localizedDescription": "**bili-music v1.17.0**\r\n\r\n## 新增\r\n\r\n- iOS 和 Android 支持通知栏,锁屏歌词\r\n- 收藏夹支持歌曲排序，和移除重复歌曲\r\n- UP主界面新增播放全部按钮(播放最新的90个投稿)\r\n\r\n## 优化\r\n\r\n- 优化 UP 主页面样式\r\n- 优化UP主投稿列表点击播放默认添加最新90首投稿到播放队列\r\n- 减小 Android 安装包体积\r\n\r\n## 修复\r\n\r\n- 修复macOS应用内更新无法启动\r\n- 修复 macOS 触控板双指滚动列表的问题",
+          "buildVersion": "1.17.0"
         }
       ]
     },
