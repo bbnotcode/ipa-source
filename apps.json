@@ -221,20 +221,20 @@
       "name": "JavDB",
       "bundleIdentifier": "com.javdb6.com",
       "developerName": "bdvajstudio",
-      "subtitle": "2026-12-22 · bdvajstudio",
+      "subtitle": "2026-12-28 · bdvajstudio",
       "iconURL": "https://github.com/bdvajstudio.png",
-      "localizedDescription": "1. 圖片線路切換與加載失敗提示：網絡設置新增「圖片線路」切換選項（支持國際 CDN）\r\n2. 影評分享卡片支持使用原標題\r\n3. 「最近瀏覽」、「想看／看過」、收藏的演員／片商／系列／導演／番號、關注標籤、離線下載全面支持多選與批量刪除\r\n4. 影片详情頁磁力列表新增「全部／磁力／ED2K」類型篩選與排序菜單（記住排序偏好）\r\n5. 其他優化和BUG修復\r\n\r\n⚠️ Android 版系統要求： Android 10+\r\n⚠️ iOS 版系統要求: iOS 15+, 請使用如 [sideloadly](https://sideloadly.io/) 和 [altstore](https://altstore.io/)工具的側載安裝。",
+      "localizedDescription": "- TOP250 榜單新增「VR」和「LTX破解」兩個分類\r\n- 影片列表新增「含LTX磁鏈」標識，方便快速識別帶 LTX 破解磁鏈的影片\r\n- 新增磁鏈提交功能，並在「我的」中新增「我的磁鏈提交」查看審核記錄\r\n- 影片詳情頁增加「想看破解版」按鈕 和「我的-求LTX破解」頁面，可收到LTX資源上線紅點通知。\r\n- 短評互動體驗優化：\r\n  - 支持直接點擊短評中的番號跳轉搜索\r\n  - 支持點擊短評中的磁鏈、ED2K 鏈接，彈出操作菜單快捷複製或打開\r\n- 詳情頁、清單、收藏、看過 / 想看等多個頁面頂部欄補充快捷搜索入口\r\n- 支付與訂單體驗優化\r\n- 其他性能和內存佔用優化以及 BUG 修復\r\n\r\n⚠️ Android 版系統要求： Android 10+\r\n⚠️ iOS 版系統要求: iOS 15+, 請使用如 [sideloadly ](https://sideloadly.io/)和 [altstore ](https://sideloadly.io/)工具的側載安裝。",
       "versions": [
         {
-          "version": "1.9.46",
-          "buildNumber": "1.9.46",
-          "size": 14724142,
-          "sha256": "93c48eed69730ac4917f5ecaabcd50c40a222296cecc03495b537e7bb67eae20",
+          "version": "1.9.47",
+          "buildNumber": "1.9.47",
+          "size": 14786667,
+          "sha256": "72b3c7600629d8df5aff00ea605b46a4c424057da2124a9c818545c365c4c034",
           "minOSVersion": "15.0",
-          "date": "2026-12-22T11:09:02Z",
-          "downloadURL": "https://github.com/bdvajstudio/javdb/releases/download/v1.9.46/jdb_official_v1.9.46.2.ipa",
-          "localizedDescription": "1. 圖片線路切換與加載失敗提示：網絡設置新增「圖片線路」切換選項（支持國際 CDN）\r\n2. 影評分享卡片支持使用原標題\r\n3. 「最近瀏覽」、「想看／看過」、收藏的演員／片商／系列／導演／番號、關注標籤、離線下載全面支持多選與批量刪除\r\n4. 影片详情頁磁力列表新增「全部／磁力／ED2K」類型篩選與排序菜單（記住排序偏好）\r\n5. 其他優化和BUG修復\r\n\r\n⚠️ Android 版系統要求： Android 10+\r\n⚠️ iOS 版系統要求: iOS 15+, 請使用如 [sideloadly](https://sideloadly.io/) 和 [altstore](https://altstore.io/)工具的側載安裝。",
-          "buildVersion": "1.9.46"
+          "date": "2026-12-28T07:55:11Z",
+          "downloadURL": "https://github.com/bdvajstudio/javdb/releases/download/v1.9.47/jdb_official_v1.9.47.7.ipa",
+          "localizedDescription": "- TOP250 榜單新增「VR」和「LTX破解」兩個分類\r\n- 影片列表新增「含LTX磁鏈」標識，方便快速識別帶 LTX 破解磁鏈的影片\r\n- 新增磁鏈提交功能，並在「我的」中新增「我的磁鏈提交」查看審核記錄\r\n- 影片詳情頁增加「想看破解版」按鈕 和「我的-求LTX破解」頁面，可收到LTX資源上線紅點通知。\r\n- 短評互動體驗優化：\r\n  - 支持直接點擊短評中的番號跳轉搜索\r\n  - 支持點擊短評中的磁鏈、ED2K 鏈接，彈出操作菜單快捷複製或打開\r\n- 詳情頁、清單、收藏、看過 / 想看等多個頁面頂部欄補充快捷搜索入口\r\n- 支付與訂單體驗優化\r\n- 其他性能和內存佔用優化以及 BUG 修復\r\n\r\n⚠️ Android 版系統要求： Android 10+\r\n⚠️ iOS 版系統要求: iOS 15+, 請使用如 [sideloadly ](https://sideloadly.io/)和 [altstore ](https://sideloadly.io/)工具的側載安裝。",
+          "buildVersion": "1.9.47"
         }
       ]
     },
