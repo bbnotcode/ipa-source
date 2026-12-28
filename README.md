@@ -28,7 +28,7 @@ ReelFlow 跟踪 Flutter 仓库中包名为 `com.reelflow.app` 的最新版本。
 
 ## 更新方式
 
-GitHub Actions 计划在北京时间每天 05:23、11:23、17:23、23:23 检查上游，实际运行时间受队列影响。也可以在 [Actions](https://github.com/bbnotcode/ipa-source/actions/workflows/refresh.yml) 里选择 **Run workflow** 手动检查。设备端何时刷新、安装由使用者决定。
+GitHub Actions 计划在每小时的第 23 分钟 检查上游，实际运行时间受队列影响。也可以在 [Actions](https://github.com/bbnotcode/ipa-source/actions/workflows/refresh.yml) 里选择 **Run workflow** 手动检查。设备端何时刷新、安装由使用者决定。
 
 所有 GitHub 项目默认按发布时间选择带有匹配 IPA 的最新正式版或预发布版，跳过草稿。单个项目可设置 `"includePrereleases": false` 仅跟踪正式版。One 和 AvPlay 跟踪各自发布页提供的当前版本，也接受预发布版。识别到的预发布版会在更新说明中标出。
 
