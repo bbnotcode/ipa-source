@@ -196,8 +196,10 @@ def extract_icon(blob, cfg):
                 data = archive.read(name)
                 # Skip Apple-crushed (CgBI) PNGs; browsers cannot render them.
                 if data.startswith(b"\x89PNG\r\n\x1a\n") and b"CgBI" not in data[:64]:
-                    import base64
-                    return "data:image/png;base64," + base64.b64encode(data).decode()
+                    Path("assets").mkdir(exist_ok=True)
+                    (Path("assets") / (cfg["bundle"] + ".png")).write_bytes(data)
+                    return ("https://raw.githubusercontent.com/bbnotcode/ipa-source"
+                            "/main/assets/" + cfg["bundle"] + ".png")
     except Exception:
         pass
     return None
@@ -226,9 +228,9 @@ def update(cfg, old):
             and (not release.get("digest") or release["digest"] == "sha256:" + last["sha256"])):
         version = last.copy()
         image = old["iconURL"]
-        if image == "https://github.com/" + cfg.get("repo", "").split("/")[0] + ".png":
+        if image.startswith("data:") or image == "https://github.com/" + cfg.get("repo", "").split("/")[0] + ".png":
             image = icon(cfg, release, old)
-            if image == old["iconURL"] and cfg.get("extractIcon"):
+            if (image == old["iconURL"] or image.startswith("data:")) and cfg.get("extractIcon"):
                 image = extract_icon(fetch(release["url"], MAX_IPA), cfg) or image
     else:
         blob = fetch(release["url"], MAX_IPA)
