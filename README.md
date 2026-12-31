@@ -22,6 +22,7 @@ https://raw.githubusercontent.com/bbnotcode/ipa-source/main/apps.json
 | Bilimusic | [AprDeci/bili-music](https://github.com/AprDeci/bili-music/releases) |
 | 虎扑 X（HupuX） | [bidabrain/hupuX](https://github.com/bidabrain/hupuX/releases) |
 | JavDB | [bdvajstudio/javdb](https://github.com/bdvajstudio/javdb/releases) |
+| HupuHub | [pidanmax/HupuHub](https://github.com/pidanmax/HupuHub/releases) |
 | One | [One 安装页](https://yu9191.pages.dev/) · [订阅源](https://yu9191.pages.dev/altsource.json) |
 
 ReelFlow 跟踪 Flutter 仓库中包名为 `com.reelflow.app` 的最新版本。1.x 用户请先保留旧应用和数据，确认新版配置可用后再考虑移除旧版。

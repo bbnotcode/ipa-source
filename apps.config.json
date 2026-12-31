@@ -87,5 +87,10 @@
     "name": "One",
     "provider": "one",
     "bundle": "com.ios151.one"
+  },
+  {
+    "name": "HupuHub",
+    "repo": "pidanmax/HupuHub",
+    "bundle": "com.hupuhub.hupuhub"
   }
 ]
