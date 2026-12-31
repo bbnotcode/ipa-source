@@ -264,7 +264,7 @@
       "bundleIdentifier": "com.hupuhub.hupuhub",
       "developerName": "pidanmax",
       "subtitle": "2026-12-31 · pidanmax",
-      "iconURL": "https://github.com/pidanmax.png",
+      "iconURL": "https://raw.githubusercontent.com/pidanmax/HupuHub/macos-swift/docs/icon.png",
       "localizedDescription": "## 本次更新 (v1.0.87)\n- 评论框抬高\n- 字体字重跟随问答粗细\n- 返回不记忆底栏\n- 一套 Flutter 代码，Android / Windows / macOS / iOS 四端\n- iOS 为未签名 IPA，需用 AltStore / SideStore / Sideloadly 自签安装\n- macOS 首次打开如被拦截：右键→打开，或「系统设置→隐私与安全性→仍要打开」",
       "versions": [
         {
