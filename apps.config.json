@@ -91,6 +91,7 @@
   {
     "name": "HupuHub",
     "repo": "pidanmax/HupuHub",
-    "bundle": "com.hupuhub.hupuhub"
+    "bundle": "com.hupuhub.hupuhub",
+    "icons": ["https://raw.githubusercontent.com/pidanmax/HupuHub/macos-swift/docs/icon.png"]
   }
 ]

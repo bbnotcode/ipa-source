@@ -175,7 +175,7 @@ def icon(cfg, release, old):
         return AV + "art/app_icon.png"
     repo = cfg["repo"]
     for path in cfg.get("icons", []):
-        url = f"https://raw.githubusercontent.com/{repo}/{quote(release['tag'], safe='')}/{path}"
+        url = path if path.startswith("https://") else f"https://raw.githubusercontent.com/{repo}/{quote(release['tag'], safe='')}/{path}"
         try:
             if fetch(url).startswith(b"\x89PNG\r\n\x1a\n"):
                 return url
@@ -207,6 +207,8 @@ def update(cfg, old):
             and (not release.get("digest") or release["digest"] == "sha256:" + last["sha256"])):
         version = last.copy()
         image = old["iconURL"]
+        if cfg.get("icons") and image == "https://github.com/" + cfg.get("repo", "").split("/")[0] + ".png":
+            image = icon(cfg, release, old)
     else:
         version = inspect_ipa(fetch(release["url"], MAX_IPA), cfg, release)
         image = icon(cfg, release, old)
