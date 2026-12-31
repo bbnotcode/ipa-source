@@ -1,3 +1,4 @@
+import base64
 import contextlib
 import io
 import plistlib
@@ -119,6 +120,41 @@ class FeedTests(unittest.TestCase):
             fetch.assert_called_once()
             with self.assertRaises(ValueError):
                 u.update(self.cfg, dict(versions=[dict(date="2027-01-01")]))
+
+    def test_missing_cached_icon_is_recreated_and_then_reused(self):
+        cfg = dict(self.cfg, extractIcon=True)
+        png = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aGZsAAAAASUVORK5CYII=")
+        data = io.BytesIO(ipa())
+        with zipfile.ZipFile(data, "a") as archive:
+            archive.writestr("Payload/Sample.app/flutter_assets/assets/images/3.0x/icon.png", png)
+        blob = data.getvalue()
+        release = dict(self.stable, assets=[dict(self.asset, size=len(blob))])
+        info = u.github_release(cfg, release)
+        version = dict(u.inspect_ipa(blob, cfg, info), date=info["date"], downloadURL=info["url"])
+        image = u.extracted_icon_url(cfg)
+        old = dict(iconURL=image, versions=[version])
+        with tempfile.TemporaryDirectory() as directory, \
+                patch.object(u, "ICON_DIR", u.Path(directory) / "assets"), \
+                patch.object(u, "latest", return_value=release), \
+                patch.object(u, "fetch", return_value=blob) as fetch:
+            path = u.ICON_DIR / (cfg["bundle"] + ".png")
+            self.assertFalse(path.exists())
+            app = u.update(cfg, old)
+            self.assertEqual(path.read_bytes(), png)
+            self.assertEqual(app["iconURL"], image)
+            self.assertEqual(app["versions"][0]["sha256"], version["sha256"])
+            self.assertEqual(u.update(cfg, app), app)
+            fetch.assert_called_once_with(info["url"], u.MAX_IPA)
+            path.unlink()
+            with patch.object(u, "fetch", return_value=blob[:-1] + bytes([blob[-1] ^ 1])):
+                with self.assertRaisesRegex(ValueError, "cached IPA integrity mismatch"):
+                    u.update(cfg, app)
+            self.assertFalse(path.exists())
+            # When the release changes, use the already downloaded IPA, not another fetch.
+            with patch.object(u, "latest", return_value=dict(release, published_at="2026-01-02T00:00:00Z")):
+                u.update(cfg, app)
+            self.assertEqual(path.read_bytes(), png)
+            self.assertEqual(fetch.call_count, 2)
 
     def test_one_feed_and_cache(self):
         cfg = dict(self.cfg, provider="one")

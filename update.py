@@ -16,6 +16,7 @@ from urllib.parse import quote, urljoin, urlsplit
 
 FEED = Path("apps.json")
 CONFIG = Path("apps.config.json")
+ICON_DIR = Path("assets")
 HOME = "https://github.com/bbnotcode/ipa-source"
 AV = "https://javrocket.top/"
 ONE = "https://yu9191.pages.dev/"
@@ -184,6 +185,11 @@ def icon(cfg, release, old):
     return old.get("iconURL") or "https://github.com/" + repo.split("/")[0] + ".png"
 
 
+def extracted_icon_url(cfg):
+    return ("https://raw.githubusercontent.com/bbnotcode/ipa-source"
+            "/main/assets/" + cfg["bundle"] + ".png")
+
+
 def extract_icon(blob, cfg):
     """Save the app icon from the IPA into assets/ and return its raw URL."""
     try:
@@ -196,10 +202,9 @@ def extract_icon(blob, cfg):
                 data = archive.read(name)
                 # Skip Apple-crushed (CgBI) PNGs; browsers cannot render them.
                 if data.startswith(b"\x89PNG\r\n\x1a\n") and b"CgBI" not in data[:64]:
-                    Path("assets").mkdir(exist_ok=True)
-                    (Path("assets") / (cfg["bundle"] + ".png")).write_bytes(data)
-                    return ("https://raw.githubusercontent.com/bbnotcode/ipa-source"
-                            "/main/assets/" + cfg["bundle"] + ".png")
+                    ICON_DIR.mkdir(exist_ok=True)
+                    (ICON_DIR / (cfg["bundle"] + ".png")).write_bytes(data)
+                    return extracted_icon_url(cfg)
     except Exception:
         pass
     return None
@@ -221,6 +226,7 @@ def update(cfg, old):
     stamp = release["date"]
     dt.datetime.fromisoformat(stamp.replace("Z", "+00:00"))
     require(stamp >= last.get("date", ""), "upstream date moved backwards")
+    blob = None
     if (last.get("downloadURL") == release["url"] and last.get("date") == stamp
             and release.get("version", last.get("version")) == last.get("version")
             and release.get("build", last.get("buildNumber")) == last.get("buildNumber")
@@ -238,6 +244,14 @@ def update(cfg, old):
         image = icon(cfg, release, old)
         if image == "https://github.com/" + cfg.get("repo", "").split("/")[0] + ".png":
             image = extract_icon(blob, cfg) or image
+    # A cached URL does not prove the corresponding file was published.
+    if (cfg.get("extractIcon") and image == extracted_icon_url(cfg)
+            and not (ICON_DIR / (cfg["bundle"] + ".png")).is_file()):
+        if blob is None:
+            blob = fetch(release["url"], MAX_IPA)
+            require(len(blob) == version["size"] and hashlib.sha256(blob).hexdigest() == version["sha256"],
+                    "cached IPA integrity mismatch")
+        require(extract_icon(blob, cfg) == image, "missing extracted app icon")
     if release.get("prerelease"):
         release["notes"] = "【预发布版】\n" + release["notes"]
     version.update(date=stamp, downloadURL=release["url"], localizedDescription=release["notes"])
