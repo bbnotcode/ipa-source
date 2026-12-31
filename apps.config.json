@@ -82,7 +82,8 @@
   {
     "name": "JavDB",
     "repo": "bdvajstudio/javdb",
-    "bundle": "com.javdb6.com"
+    "bundle": "com.javdb6.com",
+    "extractIcon": true
   },
   {
     "name": "One",

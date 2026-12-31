@@ -184,6 +184,25 @@ def icon(cfg, release, old):
     return old.get("iconURL") or "https://github.com/" + repo.split("/")[0] + ".png"
 
 
+def extract_icon(blob, cfg):
+    """Save the app icon from the IPA into assets/ and return its raw URL."""
+    try:
+        with zipfile.ZipFile(io.BytesIO(blob)) as archive:
+            names = [f.filename for f in archive.infolist()
+                     if re.search(r"flutter_assets/assets/images/(3\.0x/)?icon\.png$", f.filename)
+                     or re.fullmatch(r"Payload/[^/]+\.app/AppIcon[^/]*\.png", f.filename)]
+            names.sort(key=lambda n: archive.getinfo(n).file_size, reverse=True)
+            for name in names:
+                data = archive.read(name)
+                # Skip Apple-crushed (CgBI) PNGs; browsers cannot render them.
+                if data.startswith(b"\x89PNG\r\n\x1a\n") and b"CgBI" not in data[:64]:
+                    import base64
+                    return "data:image/png;base64," + base64.b64encode(data).decode()
+    except Exception:
+        pass
+    return None
+
+
 def update(cfg, old):
     if cfg.get("provider") == "one":
         release = one_release(cfg, json.loads(fetch(ONE + "altsource.json")))
@@ -207,11 +226,16 @@ def update(cfg, old):
             and (not release.get("digest") or release["digest"] == "sha256:" + last["sha256"])):
         version = last.copy()
         image = old["iconURL"]
-        if cfg.get("icons") and image == "https://github.com/" + cfg.get("repo", "").split("/")[0] + ".png":
+        if image == "https://github.com/" + cfg.get("repo", "").split("/")[0] + ".png":
             image = icon(cfg, release, old)
+            if image == old["iconURL"] and cfg.get("extractIcon"):
+                image = extract_icon(fetch(release["url"], MAX_IPA), cfg) or image
     else:
-        version = inspect_ipa(fetch(release["url"], MAX_IPA), cfg, release)
+        blob = fetch(release["url"], MAX_IPA)
+        version = inspect_ipa(blob, cfg, release)
         image = icon(cfg, release, old)
+        if image == "https://github.com/" + cfg.get("repo", "").split("/")[0] + ".png":
+            image = extract_icon(blob, cfg) or image
     if release.get("prerelease"):
         release["notes"] = "【预发布版】\n" + release["notes"]
     version.update(date=stamp, downloadURL=release["url"], localizedDescription=release["notes"])
