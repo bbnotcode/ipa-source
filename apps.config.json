@@ -41,7 +41,8 @@
   {
     "name": "ReelFlow",
     "repo": "Ryderwe/ReelFlow-Flutter-Releases",
-    "bundle": "com.reelflow.app"
+    "bundle": "com.reelflow.app",
+    "icons": ["assets/logo.png"]
   },
   {
     "name": "知乎--",
