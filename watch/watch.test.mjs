@@ -55,3 +55,39 @@ test('dispatch only on change, preserve failed observations and retry rejected d
   assert.equal((await check(env,now+620000)).reason,'idle')
   assert.equal(calls,2)
 })
+
+test('288 healthy checks need only 24 writes, with immediate saves for changes and recovery', async t => {
+  let saved, writes=0, dispatches=0, redirect=false, id=1, tick=now
+  const env = {GITHUB_TOKEN:'test',STATE:{get:()=>JSON.parse(saved||'null'),put:(_,v)=>{writes++;saved=v}}}
+  t.mock.method(console,'log',()=>{})
+  t.mock.method(globalThis,'fetch',async (url,opts) => {
+    assert.equal(opts.redirect,'manual')
+    if (url.endsWith('apps.config.json')) return Response.json([{repo:'a/b',bundle:'app',name:'app'}])
+    if (url.includes('/runs?')) return Response.json({workflow_runs:[{...success(1),updated_at:new Date(tick-60000).toISOString()}]})
+    if (url.endsWith('/dispatches')) {
+      dispatches++
+      return new Response(null,{status:204})
+    }
+    if (redirect) return Response.redirect('https://example.org/')
+    return Response.json([{...release,id}])
+  })
+  const run = i => {
+    tick = now + i * 300000
+    return check(env,tick)
+  }
+  for(let i=0;i<288;i++) await run(i)
+  assert.equal(writes,24)
+  assert.equal(dispatches,1)
+  await run(288)
+  redirect=true
+  assert.deepEqual((await run(289)).failed,['app'])
+  await run(290)
+  assert.equal(writes,26)
+  redirect=false
+  await run(291)
+  assert.equal(writes,27)
+  id++
+  assert.equal((await run(292)).reason,'change')
+  assert.equal(writes,28)
+  assert.equal(dispatches,2)
+})

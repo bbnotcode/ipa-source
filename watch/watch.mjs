@@ -6,7 +6,7 @@ const minute = 60000
 const delay = [90, 120, 180, 240]
 
 async function request(url, options = {}) {
-  const res = await fetch(url, {redirect: 'error', signal: AbortSignal.timeout(12000), ...options})
+  const res = await fetch(url, {redirect: 'manual', signal: AbortSignal.timeout(12000), ...options})
   if (!res.ok) throw new Error('HTTP ' + res.status)
   return res
 }
@@ -84,7 +84,8 @@ export async function check(env, now = Date.now()) {
       }
     }))
   }
-  const changed = Object.keys(snapshot).filter(k => snapshot[k] !== state.snapshot?.[k])
+  const changed = Object.keys(snapshot).filter(k => snapshot[k] !== state.snapshot?.[k]).sort()
+  failed.sort()
   const runs = history.workflow_runs
   const reason = decide(state, runs, changed.length, now)
   if (reason === 'change' || reason === 'stale') {
@@ -94,9 +95,17 @@ export async function check(env, now = Date.now()) {
     state.sent = now
   }
   // Never consume changes while another refresh is running or dispatch failed.
+  const old = state.result
+  const removed = Object.keys(state.snapshot || {}).some(k => !(k in snapshot))
   if (reason !== 'wait') state.snapshot = snapshot
   const result = {at: new Date(now).toISOString(), reason, count: active.length, changed, failed}
-  await env.STATE.put('watch-v1', JSON.stringify({...state, result}))
+  // Busy/idle transitions alone do not affect the next decision.
+  const heartbeat = !old || !(now - Date.parse(old.at) < 60 * minute)
+  const write = heartbeat || reason === 'change' || reason === 'stale' ||
+    (removed && reason !== 'wait') || old.count !== result.count ||
+    JSON.stringify(old.failed) !== JSON.stringify(failed)
+  if (write) await env.STATE.put('watch-v1', JSON.stringify({...state, result}))
+  result.wroteKV = write
   console.log(JSON.stringify(result))
   return result
 }
