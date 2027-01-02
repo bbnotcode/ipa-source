@@ -116,20 +116,20 @@
       "name": "ReelFlow",
       "bundleIdentifier": "com.reelflow.app",
       "developerName": "Ryderwe",
-      "subtitle": "2026-12-30 · Ryderwe",
-      "iconURL": "https://raw.githubusercontent.com/Ryderwe/ReelFlow-Flutter-Releases/v5.2.7%2B261231/assets/logo.png",
-      "localizedDescription": "### ✨ 新增功能\n- 支持手动切换站点的媒体类型（视频 / 音频），方便按需纠正内容分类。\n\n### 🛠 修复与优化\n- 优化音视频内容自动识别准确率，修复部分影视剧与短剧站点被误识别为音频的问题。\n- 优化桌面端页面切换动画与毛玻璃渲染性能，页面转场与设置分组切换更流畅。\n- 优化 TV 模式交互体验，改进播放器底部控制栏对比度、遥控器方向键导航及站点管理开关操作体验。\n- 优化媒体详情页滚动、剧集分段快速跳转与播放器多项交互细节。\n- 修复 TG 资源详情解析异常，并为 macOS 端资源加载自动适配系统代理设置。",
+      "subtitle": "2027-01-02 · Ryderwe",
+      "iconURL": "https://raw.githubusercontent.com/Ryderwe/ReelFlow-Flutter-Releases/v5.3.0%2B270102/assets/logo.png",
+      "localizedDescription": "### ✨ 新增功能\n- 详情页新增网盘分享链接提取与导出功能，支持自动嗅探分享链接并一键带入意见反馈。\n- 全面焕新 TV 端界面视觉与遥控器焦点样式，采用更轻快流畅的卡片布局，覆盖首页、发现、片库、详情与设置页。\n- Android 与 Android TV 新增原生 HDR 播放支持，画质与色彩表现更出色。\n\n### 🛠 修复与优化\n- 优化 Android、iOS、macOS 与 Windows 多端播放性能与稳定性，降低缓冲开销，改进拖动进度缓存、卡顿检测及解码异常自动回退。\n- 优化桌面端顶部导航栏切换动画与玻璃视觉表现，移除多余浮层阴影，并修复窗口拖拽区遮挡点击的问题。\n- 修复部分环境下片源运行初始化失败的问题，提升加载稳定性。",
       "versions": [
         {
-          "version": "5.2.7",
-          "buildNumber": "261231",
-          "size": 80300171,
-          "sha256": "2e805895d81669c4f189babe7f28c8e186a24dbef44455d139b3fe9e44695629",
+          "version": "5.3.0",
+          "buildNumber": "270102",
+          "size": 80388766,
+          "sha256": "bb6cdeb33d7fdc8012d847bda2e2a5bcb387c41ebd3c5a802a93b4729a2e1db7",
           "minOSVersion": "16.0",
-          "date": "2026-12-30T14:43:46Z",
-          "downloadURL": "https://github.com/Ryderwe/ReelFlow-Flutter-Releases/releases/download/v5.2.7%2B261231/ReelFlow-v5.2.7%2B261231-ios-unsigned.ipa",
-          "localizedDescription": "### ✨ 新增功能\n- 支持手动切换站点的媒体类型（视频 / 音频），方便按需纠正内容分类。\n\n### 🛠 修复与优化\n- 优化音视频内容自动识别准确率，修复部分影视剧与短剧站点被误识别为音频的问题。\n- 优化桌面端页面切换动画与毛玻璃渲染性能，页面转场与设置分组切换更流畅。\n- 优化 TV 模式交互体验，改进播放器底部控制栏对比度、遥控器方向键导航及站点管理开关操作体验。\n- 优化媒体详情页滚动、剧集分段快速跳转与播放器多项交互细节。\n- 修复 TG 资源详情解析异常，并为 macOS 端资源加载自动适配系统代理设置。",
-          "buildVersion": "261231"
+          "date": "2027-01-02T14:07:29Z",
+          "downloadURL": "https://github.com/Ryderwe/ReelFlow-Flutter-Releases/releases/download/v5.3.0%2B270102/ReelFlow-v5.3.0%2B270102-ios-unsigned.ipa",
+          "localizedDescription": "### ✨ 新增功能\n- 详情页新增网盘分享链接提取与导出功能，支持自动嗅探分享链接并一键带入意见反馈。\n- 全面焕新 TV 端界面视觉与遥控器焦点样式，采用更轻快流畅的卡片布局，覆盖首页、发现、片库、详情与设置页。\n- Android 与 Android TV 新增原生 HDR 播放支持，画质与色彩表现更出色。\n\n### 🛠 修复与优化\n- 优化 Android、iOS、macOS 与 Windows 多端播放性能与稳定性，降低缓冲开销，改进拖动进度缓存、卡顿检测及解码异常自动回退。\n- 优化桌面端顶部导航栏切换动画与玻璃视觉表现，移除多余浮层阴影，并修复窗口拖拽区遮挡点击的问题。\n- 修复部分环境下片源运行初始化失败的问题，提升加载稳定性。",
+          "buildVersion": "270102"
         }
       ]
     },
